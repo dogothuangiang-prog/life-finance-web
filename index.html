@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bộ Excel Quản Lý Chi Tiêu &amp; Tính Giá Vốn F&amp;B | Life &amp; Finance Studio</title>
+<meta name="description" content="Bộ template Excel 3 sheet công thức tự động: theo dõi thu chi gia đình 12 tháng, tính giá vốn có hao hụt &amp; điểm hòa vốn bán đồ ăn F&amp;B, Dashboard 6 chỉ số và 6 biểu đồ trực quan.">
+<meta name="author" content="Life &amp; Finance Studio">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#1F4D3A">
+<link rel="canonical" href="https://dogothuangiang-prog.github.io/life-finance-web/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F4D3A'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='28' fill='%23F7F1E5'%3EL%26F%3C/text%3E%3C/svg%3E">
+
+<!-- Open Graph (Facebook, Zalo, YouTube, TikTok) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Life &amp; Finance Studio">
+<meta property="og:url" content="https://dogothuangiang-prog.github.io/life-finance-web/">
+<meta property="og:title" content="Bộ Excel Quản Lý Chi Tiêu &amp; Tính Giá Vốn F&amp;B | Life &amp; Finance Studio">
+<meta property="og:description" content="Biết tiền đi đâu, biết một suất bán ra lời bao nhiêu. 3 sheet gắn sẵn công thức: Thu - Chi gia đình 12 tháng, định lượng hao hụt &amp; điểm hòa vốn F&amp;B, Dashboard 6 biểu đồ.">
+<meta property="og:image" content="https://dogothuangiang-prog.github.io/life-finance-web/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Xem trước Bộ Excel Quản Lý Chi Tiêu và Tính Giá Vốn F&amp;B của Life &amp; Finance Studio">
+
+<!-- Twitter / X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bộ Excel Quản Lý Chi Tiêu &amp; Tính Giá Vốn F&amp;B">
+<meta name="twitter:description" content="3 sheet công thức tự động cho tài chính gia đình và bán đồ ăn nhỏ lẻ. Chỉ điền ô vàng nhạt, kết quả và biểu đồ tự chạy.">
+<meta name="twitter:image" content="https://dogothuangiang-prog.github.io/life-finance-web/og-cover.png">
+
+<!-- Structured Data (JSON-LD) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Product",
+      "name": "Bộ Excel Quản Lý Chi Tiêu & Tính Giá Vốn F&B (Gói Toàn Diện Pro)",
+      "description": "Bộ file Excel 3 sheet công thức tự động: Thu-Chi-Gia-Dinh (12 tháng), Tinh-Gia-Von-F&B (định lượng, hao hụt, giá đề xuất, điểm hòa vốn) và Dashboard 6 chỉ số, 6 biểu đồ.",
+      "image": "https://dogothuangiang-prog.github.io/life-finance-web/og-cover.png",
+      "brand": { "@type": "Brand", "name": "Life & Finance Studio" },
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "VND",
+        "price": "199000",
+        "availability": "https://schema.org/InStock",
+        "url": "https://dogothuangiang-prog.github.io/life-finance-web/#pricing"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "File dùng được trên phiên bản Excel nào?",
+          "acceptedAnswer": { "@type": "Answer", "text": "File định dạng .xlsx, dùng tốt từ Excel 2010 trở lên (Windows, Mac) và Microsoft 365. Google Sheets và LibreOffice mở được nhưng khuyến nghị dùng Microsoft Excel để hiển thị đúng 6 biểu đồ." }
+        },
+        {
+          "@type": "Question",
+          "name": "Không rành hàm Excel có dùng được không?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Hoàn toàn dùng được. Mọi công thức đã gắn sẵn, bạn chỉ nhập số vào các ô nền vàng nhạt, các ô còn lại và Dashboard tự động cập nhật." }
+        },
+        {
+          "@type": "Question",
+          "name": "Bán nhiều món ăn thì tính giá vốn thế nào?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Mỗi sheet Tinh-Gia-Von-F&B tính chi tiết cho một món. Bạn chỉ cần nhân đôi sheet (Move or Copy) rồi đặt tên theo từng món ăn của quán." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+:root{
+  --cream:#F7F1E5; --porcelain:#FFFCF6; --forest:#1F4D3A; --forest-d:#143528; --forest-l:#E3EDE6;
+  --excel:#2E7D5B; --bronze:#94652D; --bronze-d:#7A5121; --bronze-soft:#F6EBDA;
+  --ink:#2B2A26; --muted:#59554C; --line:#E2D7C1; --input:#FFF8DC;
+  --ok-bg:#D5F1E0; --ok-fg:#0B6B3A; --bad-bg:#FFD9DE; --bad-fg:#9C0006; --warn-bg:#FFF1D6; --warn-fg:#6E470B;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);line-height:1.22;color:var(--forest-d);font-weight:700}
+h1{font-size:clamp(1.85rem,5.6vw,3.2rem);letter-spacing:-.015em}
+h2{font-size:clamp(1.55rem,4.4vw,2.35rem);margin-bottom:.6rem}
+h3{font-size:1.2rem}
+p{max-width:64ch}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#EFE8D8;color:var(--forest-d);padding:.08rem .35rem;border-radius:5px}
+.hero-grid>*,.panel>*,.story-grid>*,.pricing>*,.pains>*{min-width:0}
+:focus-visible{outline:3px solid var(--bronze);outline-offset:2px;border-radius:6px}
+.skip-link{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--forest-d);color:#fff;padding:.6rem 1rem;border-radius:8px;text-decoration:none;font-weight:600}
+.skip-link:focus{left:12px}
+.wrap{width:min(1140px,100% - 2rem);margin-inline:auto}
+section{padding:3.5rem 0}
+.eyebrow{font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--bronze);margin-bottom:.65rem}
+.lead{font-size:1.06rem;color:var(--muted)}
+.center{text-align:center}.center p{margin-inline:auto}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:48px;padding:.72rem 1.45rem;border-radius:999px;border:2px solid transparent;font:700 .98rem var(--sans);text-decoration:none;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s,border-color .15s;text-align:center}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.65;cursor:not-allowed;transform:none}
+.btn-primary{background:var(--forest);color:#fff;box-shadow:0 6px 18px rgba(31,77,58,.24)}
+.btn-primary:hover:not(:disabled){background:var(--forest-d)}
+.btn-bronze{background:var(--bronze);color:#fff;box-shadow:0 6px 18px rgba(148,101,45,.3)}
+.btn-bronze:hover:not(:disabled){background:var(--bronze-d)}
+.btn-ghost{background:transparent;border-color:var(--forest);color:var(--forest-d)}
+.btn-ghost:hover:not(:disabled){background:var(--forest-l)}
+.btn-light{background:#fff;color:var(--forest-d);border-color:#fff}
+.btn-light:hover:not(:disabled){background:var(--cream)}
+.btn-block{width:100%}
+.btn-sm{min-height:36px;padding:.32rem .85rem;font-size:.82rem}
+
+/* Header */
+header{position:sticky;top:0;z-index:30;background:rgba(247,241,229,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:.75rem}
+.logo{font-family:var(--serif);font-weight:700;color:var(--forest-d);text-decoration:none;font-size:1.05rem;white-space:nowrap}
+.logo span{color:var(--bronze)}
+.nav ul{display:none;list-style:none;gap:1.5rem}
+.nav ul a{text-decoration:none;font-size:.94rem;color:var(--muted);font-weight:500}
+.nav ul a:hover{color:var(--forest-d)}
+.nav-actions{display:flex;align-items:center;gap:.5rem}
+.nav .btn{min-height:42px;padding:.45rem 1.05rem;font-size:.9rem}
+
+/* Hero */
+.hero{padding:2.2rem 0 3.5rem;background:radial-gradient(860px 380px at 88% -8%,#EAD9B8 0,transparent 62%),var(--cream)}
+.hero-grid{display:grid;gap:2rem;align-items:center}
+.hero h1 em{font-style:normal;color:var(--bronze)}
+.hero .lead{margin:1rem 0 1.45rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.75rem}
+.hero-cta .btn{flex:1 1 auto}
+.trust{display:flex;flex-wrap:wrap;gap:.45rem 1.25rem;margin-top:1.35rem;font-size:.9rem;color:var(--muted);list-style:none}
+.trust li::before{content:"✓";color:var(--forest);font-weight:700;margin-right:.38rem}
+
+/* Interactive Spreadsheet Card */
+.sheet{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 42px rgba(20,53,40,.13);overflow:hidden;font-size:.82rem}
+.sheet-bar{display:flex;gap:6px;padding:.55rem .8rem;background:#EFE8D8;border-bottom:1px solid var(--line);align-items:center}
+.sheet-bar .dots{display:flex;gap:5px}
+.sheet-bar i{width:9px;height:9px;border-radius:50%;background:#D1C4A7;display:block}
+.sheet-bar b{margin-left:.35rem;font-weight:700;color:var(--forest-d);font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet-bar .reset-btn{margin-left:auto;border:1px solid #CFC2A5;background:#FFFCF6;color:var(--forest-d);border-radius:999px;padding:.2rem .65rem;font:600 .72rem var(--sans);cursor:pointer;min-height:28px}
+.sheet-bar .reset-btn:hover{background:var(--forest-l)}
+.calc-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:.55rem;padding:.75rem .85rem;background:#FAF6ED;border-bottom:1px solid var(--line)}
+.calc-field{min-width:0}
+.calc-field label{display:block;font-size:.7rem;font-weight:700;color:var(--muted);margin:0 0 .25rem;line-height:1.25}
+.calc-field input{width:100%;min-height:38px;padding:.35rem .5rem;border:1.5px solid #DFCFA0;border-radius:8px;background:var(--input);color:var(--forest-d);font:700 .88rem var(--sans);font-variant-numeric:tabular-nums}
+.calc-field input:focus{outline:2px solid var(--bronze);border-color:var(--bronze)}
+.calc-hint{padding:.45rem .85rem;background:#F4F8F5;border-bottom:1px solid var(--line);font-size:.74rem;color:var(--forest-d);display:flex;align-items:center;gap:.4rem}
+.calc-hint span{display:inline-block;width:11px;height:11px;background:var(--input);border:1px solid #D9C68C;border-radius:2px;flex:none}
+.scroll-wrap{position:relative}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.scroll-hint{display:flex;align-items:center;justify-content:center;gap:.35rem;padding:.35rem .6rem;background:#FAF6ED;border-top:1px solid #ECE4D2;font-size:.74rem;color:var(--muted);font-weight:600}
+.sheet table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.sheet .wide-tbl{min-width:540px}
+.sheet .xl-tbl{min-width:680px}
+.sheet th,.sheet td{padding:.48rem .65rem;border:1px solid #ECE4D2;text-align:right;white-space:nowrap}
+.sheet th:first-child,.sheet td:first-child{text-align:left}
+.sheet thead th{background:var(--excel);color:#fff;font-weight:600}
+.sheet .sec td{background:var(--forest-l);color:var(--forest-d);font-weight:700;text-align:left}
+.sheet .in{background:var(--input);font-weight:600;color:var(--forest-d)}
+.sheet .tot td{background:#F4F1EA;font-weight:700;color:var(--forest-d)}
+.sheet .ok{color:var(--ok-fg);background:var(--ok-bg);font-weight:700;text-align:center}
+.sheet .bad{color:var(--bad-fg);background:var(--bad-bg);font-weight:700;text-align:center}
+.sheet .warn{color:var(--warn-fg);background:var(--warn-bg);font-weight:700;text-align:center}
+.sheet .hl td{background:var(--warn-bg);font-weight:700;color:var(--forest-d)}
+.sheet .hero-tbl td,.sheet .hero-tbl th{white-space:normal}
+.sheet .hero-tbl td:last-child{white-space:nowrap;font-weight:700}
+.legend{font-size:.84rem;color:var(--muted);margin-top:.85rem;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.legend i{display:inline-block;width:13px;height:13px;background:var(--input);border:1px solid #D9C68C;border-radius:2px}
+.target-bar{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;padding:.55rem .8rem;background:#FAF6ED;border-bottom:1px solid var(--line);font-size:.78rem}
+.target-bar label{margin:0;display:inline-flex;align-items:center;gap:.45rem;font-weight:700;color:var(--forest-d)}
+.target-bar input{width:68px;min-height:34px;padding:.25rem .45rem;border:1.5px solid #DFCFA0;border-radius:8px;background:var(--input);font:700 .86rem var(--sans);text-align:center;color:var(--forest-d)}
+
+/* Pains */
+.pains{display:grid;gap:1rem;margin-top:2rem}
+.card{background:var(--porcelain);border:1px solid var(--line);border-radius:var(--radius);padding:1.45rem;box-shadow:0 4px 14px rgba(20,53,40,.04)}
+.card .ico{width:42px;height:42px;border-radius:12px;background:var(--forest-l);color:var(--forest-d);display:grid;place-items:center;font-size:1.3rem;margin-bottom:.75rem}
+.card p{color:var(--muted);font-size:.96rem;margin-top:.35rem}
+
+/* Story */
+.story{background:var(--forest-d);color:#EFE7D6}
+.story h2{color:#fff}
+.story .eyebrow{color:#E4BC82}
+.story-grid{display:grid;gap:2rem;align-items:center}
+.story p{color:#DDD6C5;margin-top:.9rem}
+.story blockquote{margin-top:1.4rem;padding:.25rem 0 .25rem 1rem;border-left:3px solid #D9A760;font-family:var(--serif);font-size:1.15rem;color:#fff}
+.portrait{border-radius:var(--radius);background:linear-gradient(145deg,#245A45,#143528);border:1px solid #30644F;padding:1.6rem;display:grid;gap:1rem}
+.portrait-top{display:flex;align-items:center;gap:.9rem}
+.avatar{width:60px;height:60px;border-radius:50%;background:rgba(228,188,130,.18);border:2px solid #E4BC82;display:grid;place-items:center;font-family:var(--serif);font-size:1.25rem;font-weight:700;color:#F7E7C8;flex:none}
+.portrait-top strong{display:block;font-family:var(--serif);font-size:1.2rem;color:#fff}
+.portrait-top span{font-size:.86rem;color:#D6DFD9}
+.pills{display:flex;flex-wrap:wrap;gap:.45rem}
+.pill{padding:.32rem .75rem;border:1px solid rgba(228,188,130,.45);border-radius:999px;font-size:.84rem;color:#F4E5C8;background:rgba(255,255,255,.04)}
+.story-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;padding-top:.8rem;border-top:1px solid rgba(255,255,255,.12);text-align:center}
+.story-stats b{display:block;font-family:var(--serif);font-size:1.2rem;color:#F4E5C8}
+.story-stats small{font-size:.76rem;color:#C8D5CE}
+
+/* Tabs 3 sheet */
+.tabs{display:flex;gap:.5rem;margin:1.8rem 0 1.35rem;overflow-x:auto;padding-bottom:.3rem;-webkit-overflow-scrolling:touch}
+.tab{flex:0 0 auto;min-height:46px;padding:.55rem 1.15rem;border-radius:999px;border:1.5px solid var(--line);background:var(--porcelain);color:var(--muted);font:700 .92rem var(--sans);cursor:pointer;transition:background .2s,color .2s,border-color .2s,box-shadow .2s}
+.tab:hover{border-color:var(--forest);color:var(--forest-d)}
+.tab[aria-selected="true"]{background:var(--forest);color:#fff;border-color:var(--forest);box-shadow:0 6px 16px rgba(31,77,58,.2)}
+.panel{display:none;gap:1.8rem;grid-template-columns:1fr}
+.panel.active{display:grid;animation:fadeUp .28s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.panel h3{font-size:1.45rem}
+.panel ul{list-style:none;margin-top:1rem;display:grid;gap:.72rem}
+.panel li{padding-left:1.55rem;position:relative;color:var(--muted);font-size:.96rem}
+.panel li::before{content:"";position:absolute;left:0;top:.55em;width:.62rem;height:.62rem;border-radius:50%;background:var(--bronze)}
+.panel li b{color:var(--ink)}
+.side-note{margin-top:.95rem;padding:.7rem .9rem;background:var(--porcelain);border-left:3px solid var(--bronze);border-radius:0 10px 10px 0;font-size:.86rem;color:var(--muted)}
+.mini-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;padding:.7rem;background:#FAF6ED;border-bottom:1px solid var(--line)}
+.mini-kpi{background:#fff;border:1px solid #ECE4D2;border-radius:8px;padding:.45rem .5rem;text-align:center}
+.mini-kpi small{display:block;font-size:.66rem;color:var(--muted)}
+.mini-kpi b{font-family:var(--serif);font-size:.95rem;color:var(--forest-d)}
+
+/* Dashboard mockup */
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;padding:.75rem}
+.kpi{background:var(--forest-l);border:1px solid #D1E2D7;border-radius:8px;padding:.55rem .5rem;text-align:center}
+.kpi small{display:block;font-size:.66rem;color:var(--muted);line-height:1.25}
+.kpi b{font-family:var(--serif);font-size:1rem;color:var(--forest-d)}
+.charts{display:grid;gap:.75rem;padding:0 .75rem .8rem}
+.chart{border:1px solid #ECE4D2;border-radius:10px;padding:.7rem;background:#FFFCF6}
+.chart h4{font-size:.75rem;color:var(--forest-d);margin-bottom:.55rem;font-weight:700}
+.bars{display:flex;align-items:flex-end;gap:6px;height:105px;border-bottom:1px solid #D9CFB8;padding:0 .15rem}
+.bars div{flex:1;display:flex;align-items:flex-end;gap:2px;height:100%}
+.bars span{flex:1;border-radius:3px 3px 0 0}
+.c1{background:var(--excel)}.c2{background:#E8A33D}.c3{background:#3C7DD9}
+.chart-leg{display:flex;flex-wrap:wrap;gap:.35rem .8rem;margin-top:.45rem;font-size:.68rem;color:var(--muted);list-style:none}
+.chart-leg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:.3rem}
+.pie-row{display:flex;gap:.85rem;align-items:center}
+.pie{width:92px;height:92px;border-radius:50%;flex:none;background:conic-gradient(#E8A33D 0 60.6%,#D96C5B 60.6% 74.5%,#3C7DD9 74.5% 100%)}
+.pie-leg{list-style:none;font-size:.72rem;display:grid;gap:.25rem;color:var(--ink)}
+.pie-leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:.35rem}
+.stack-bars{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:end;padding-top:.2rem}
+.sbar-col{text-align:center}
+.sbar-track{height:104px;width:54px;margin:0 auto .35rem;display:flex;flex-direction:column-reverse;border-radius:6px 6px 0 0;overflow:hidden;border:1px solid #E4DAC6}
+.sbar-col small{display:block;font-size:.68rem;color:var(--muted);font-weight:600}
+.sbar-col b{font-size:.76rem;color:var(--forest-d)}
+
+/* Pricing */
+.pricing-sec{background:var(--porcelain);border-block:1px solid var(--line)}
+.pricing{display:grid;gap:1.4rem;margin-top:2rem}
+.plan{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:1.85rem 1.45rem;display:flex;flex-direction:column;position:relative}
+.plan.featured{order:-1;border:2px solid var(--forest);box-shadow:0 20px 46px rgba(20,53,40,.14);background:linear-gradient(180deg,#FFFCF6 0%,#FFFFFF 35%)}
+.badge{position:absolute;top:-13px;left:1.45rem;background:var(--bronze);color:#fff;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.3rem .85rem;border-radius:999px}
+.price{font-family:var(--serif);font-size:2.45rem;color:var(--forest-d);margin:.55rem 0 .2rem;line-height:1.1}
+.price small{font-family:var(--sans);font-size:.88rem;color:var(--muted);font-weight:500}
+.value-anchor{display:inline-block;margin-top:.3rem;font-size:.84rem;color:var(--bronze);font-weight:600}
+.plan ul{list-style:none;margin:1.15rem 0 1.5rem;display:grid;gap:.6rem;flex:1}
+.plan li{padding-left:1.55rem;position:relative;font-size:.95rem}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--forest);font-weight:700}
+.plan li.no{color:#8E897E}
+.plan li.no::before{content:"–";color:#8E897E}
+.plan-trust{display:grid;gap:.35rem;margin-top:.9rem;padding-top:.85rem;border-top:1px dashed var(--line);font-size:.82rem;color:var(--muted)}
+.fine{font-size:.82rem;color:var(--muted);margin-top:.75rem;text-align:center}
+
+/* Smooth FAQ Accordion */
+.faq{max-width:780px;margin:2rem auto 0;display:grid;gap:.75rem}
+.faq-item{background:var(--porcelain);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.faq-item.open{border-color:var(--forest);box-shadow:0 8px 22px rgba(20,53,40,.07)}
+.faq-btn{width:100%;background:transparent;border:none;padding:1.05rem 1.25rem;text-align:left;font:700 1rem var(--sans);color:var(--forest-d);display:flex;justify-content:space-between;align-items:center;gap:1rem;cursor:pointer;min-height:52px}
+.faq-btn:hover{background:rgba(31,77,58,.03)}
+.faq-icon{width:28px;height:28px;border-radius:50%;background:var(--forest-l);color:var(--forest-d);display:grid;place-items:center;flex:none;font-size:1.15rem;line-height:1;transition:transform .25s ease,background .2s,color .2s}
+.faq-item.open .faq-icon{transform:rotate(45deg);background:var(--forest);color:#fff}
+.faq-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .26s ease}
+.faq-item.open .faq-panel{grid-template-rows:1fr}
+.faq-inner{overflow:hidden}
+.faq-inner p{padding:0 1.25rem 1.15rem;color:var(--muted);font-size:.96rem;max-width:none}
+
+/* Final CTA & Footer */
+.final{background:linear-gradient(135deg,var(--forest) 0%,var(--forest-d) 100%);color:#fff;text-align:center;border-radius:24px;padding:2.8rem 1.4rem}
+.final h2{color:#fff}
+.final p{color:#D6E3DB;margin:.45rem auto 1.5rem}
+.final-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem}
+footer{padding:2.4rem 0 6.5rem;font-size:.85rem;color:var(--muted);text-align:center}
+footer p{margin:.35rem auto}
+
+/* Sticky Mobile Bar */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:25;padding:.6rem .9rem calc(.6rem + env(safe-area-inset-bottom));background:rgba(255,252,246,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(20,53,40,.1);display:flex;gap:.55rem;transform:translateY(115%);transition:transform .25s ease}
+.sticky.show{transform:none}
+.sticky .btn{flex:1;min-height:46px;padding:.5rem .7rem;font-size:.88rem}
+
+/* Dialog / Modal */
+dialog{border:none;border-radius:20px;padding:0;margin:auto;width:min(500px,100% - 1.25rem);max-height:calc(100dvh - 1.5rem);overflow:auto;background:var(--porcelain);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.38)}
+dialog::backdrop{background:rgba(20,53,40,.58);backdrop-filter:blur(3px)}
+dialog[open]{animation:modalIn .2s ease}
+@keyframes modalIn{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
+.dlg{padding:1.6rem 1.35rem 1.5rem;position:relative}
+.dlg h3{font-size:1.38rem;padding-right:2.4rem}
+.dlg .x{position:absolute;top:.65rem;right:.65rem;width:44px;height:44px;border:none;background:transparent;font-size:1.65rem;cursor:pointer;color:var(--muted);border-radius:50%;display:grid;place-items:center}
+.dlg .x:hover{background:var(--forest-l);color:var(--forest-d)}
+.dlg-sub{font-size:.94rem;color:var(--muted);margin:.45rem 0 1rem}
+.order-summary{display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding:.75rem .95rem;background:var(--forest-l);border-radius:12px;margin-bottom:1rem;font-size:.9rem}
+.order-summary strong{color:var(--forest-d)}
+.order-summary span{font-family:var(--serif);font-size:1.15rem;font-weight:700;color:var(--forest-d)}
+label{display:block;font-weight:700;font-size:.88rem;margin:.8rem 0 .3rem;color:var(--forest-d)}
+input[type=email],input[type=text]{width:100%;min-height:48px;padding:.6rem .9rem;border:1.5px solid var(--line);border-radius:10px;font:1rem var(--sans);background:#fff;color:var(--ink)}
+input[type=email]:focus,input[type=text]:focus{outline:3px solid rgba(148,101,45,.25);border-color:var(--bronze)}
+.err{color:var(--bad-fg);font-size:.86rem;margin:.4rem 0 .5rem;min-height:1.2em;font-weight:500}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.divider{display:flex;align-items:center;gap:.7rem;margin:1rem 0;font-size:.82rem;color:var(--muted)}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.qr{display:grid;place-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:.85rem;margin:.75rem 0;min-height:160px;text-align:center}
+.qr img{width:min(265px,100%);height:auto;border-radius:8px}
+.bank{width:100%;border-collapse:collapse;font-size:.9rem;margin:.5rem 0}
+.bank td{padding:.52rem 0;border-bottom:1px dashed var(--line);vertical-align:middle}
+.bank td:first-child{color:var(--muted);width:38%;padding-right:.5rem}
+.bank-val{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+.bank b{word-break:break-word;color:var(--forest-d)}
+.copy{padding:.26rem .7rem;border:1px solid var(--line);background:#fff;color:var(--forest-d);border-radius:999px;font:700 .76rem var(--sans);cursor:pointer;min-height:34px;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.copy:hover{background:var(--forest-l);border-color:var(--forest)}
+.copy.copied{background:var(--ok-bg);border-color:var(--ok-fg);color:var(--ok-fg)}
+.steps{margin:.9rem 0 1.15rem 1.2rem;font-size:.9rem;color:var(--muted);display:grid;gap:.35rem}
+.notice{background:var(--warn-bg);border:1px solid #E5C17A;border-radius:10px;padding:.75rem .95rem;font-size:.88rem;color:var(--warn-fg);margin:.7rem 0}
+.receipt{background:var(--ok-bg);border:1px solid #9CD8B5;border-radius:14px;padding:1rem;color:var(--ok-fg);margin:.8rem 0 1rem}
+.receipt strong{display:block;font-size:1.02rem;margin-bottom:.3rem}
+.receipt p{font-size:.9rem;color:#14492C;margin:.2rem 0}
+.hidden{display:none!important}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(16px);background:var(--forest-d);color:#fff;padding:.6rem 1.15rem;border-radius:999px;font-size:.88rem;font-weight:600;box-shadow:0 12px 28px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (min-width:720px){
+  .wrap{width:min(1140px,100% - 3rem)}
+  .nav ul{display:flex}
+  .hero-cta .btn{flex:0 0 auto}
+  .pains{grid-template-columns:repeat(3,1fr)}
+  .pricing{grid-template-columns:1fr 1fr}
+  .plan.featured{order:0}
+  .kpis{grid-template-columns:repeat(3,1fr)}
+  .charts{grid-template-columns:1.25fr 1fr}
+  .story-grid{grid-template-columns:1.15fr .85fr}
+  .scroll-hint{display:none}
+  .sticky{display:none}
+  footer{padding-bottom:3rem}
+  .toast{bottom:28px}
+}
+@media (min-width:960px){
+  section{padding:5rem 0}
+  .hero{padding:3.4rem 0 4.6rem}
+  .hero-grid{grid-template-columns:1.02fr .98fr;gap:2.6rem}
+  .panel.active{grid-template-columns:.78fr 1.22fr;align-items:start}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Bỏ qua tới nội dung chính</a>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">Life <span>&amp;</span> Finance Studio</a>
+    <nav aria-label="Điều hướng chính">
+      <ul>
+        <li><a href="#story">Câu chuyện</a></li>
+        <li><a href="#inside">Bên trong 3 sheet</a></li>
+        <li><a href="#pricing">Bảng giá</a></li>
+        <li><a href="#faq">Hỏi đáp</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn btn-primary" type="button" data-open="free">Tải dùng thử</button>
+    </div>
+  </div>
+</header>
+
+<main id="main-content">
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Template Excel · Tài chính gia đình &amp; bán đồ ăn F&amp;B</p>
+      <h1>Cuối tháng vẫn <em>không biết tiền đi đâu</em>? Bán một suất cơm cũng chưa rõ <em>lời bao nhiêu</em>?</h1>
+      <p class="lead">Một file Excel gồm 3 sheet gắn sẵn toàn bộ công thức: theo dõi thu chi 12 tháng, định lượng giá vốn có tính hao hụt, tự tính điểm hòa vốn và Dashboard 6 biểu đồ. Chỉ điền ô vàng nhạt, kết quả tự chạy.</p>
+      <div class="hero-cta">
+        <button class="btn btn-bronze" type="button" data-open="buy">Mua Gói Toàn Diện Pro</button>
+        <button class="btn btn-ghost" type="button" data-open="free">Tải bản dùng thử miễn phí</button>
+      </div>
+      <ul class="trust">
+        <li>3 sheet công thức có sẵn</li>
+        <li>Không cần giỏi hàm Excel</li>
+        <li>Mua 1 lần, cập nhật miễn phí</li>
+      </ul>
+    </div>
+
+    <!-- Interactive Calculator Preview (đồng bộ công thức thật từ Tinh-Gia-Von-F&B) -->
+    <div class="sheet" aria-label="Bảng tính thử công thức Sheet Tinh-Gia-Von-F&B">
+      <div class="sheet-bar">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <b>Tinh-Gia-Von-F&amp;B.xlsx · Thử ngay (Cơm gà)</b>
+        <button class="reset-btn" type="button" id="resetCalc">Đặt lại</button>
+      </div>
+      <div class="calc-hint"><span></span>Gõ thử vào 3 ô vàng nhạt bên dưới để xem công thức tự tính như file thật:</div>
+      <div class="calc-inputs">
+        <div class="calc-field">
+          <label for="inQty">Sản lượng/tháng</label>
+          <input id="inQty" type="number" min="10" max="10000" step="10" value="300" inputmode="numeric">
+        </div>
+        <div class="calc-field">
+          <label for="inMargin">Biên lãi mục tiêu (%)</label>
+          <input id="inMargin" type="number" min="5" max="80" step="1" value="35" inputmode="numeric">
+        </div>
+        <div class="calc-field">
+          <label for="inPrice">Giá bán hiện tại (đ)</label>
+          <input id="inPrice" type="number" min="10000" max="500000" step="1000" value="55000" inputmode="numeric">
+        </div>
+      </div>
+      <div class="scroll-x">
+        <table class="hero-tbl">
+          <thead><tr><th>Kết quả tự động (9 NL · Cố định 4,1tr/tháng)</th><th>Giá trị</th></tr></thead>
+          <tbody>
+            <tr><td>Chi phí nguyên liệu / phần (đã tính hao hụt)</td><td id="outNl">24.615 đ</td></tr>
+            <tr><td>Chi phí cố định phân bổ / phần</td><td id="outFix">13.667 đ</td></tr>
+            <tr class="tot"><td>Giá vốn / phần</td><td id="outCogs">38.282 đ</td></tr>
+            <tr class="hl"><td>Giá bán đề xuất (làm tròn 1.000đ)</td><td id="outRec">59.000 đ</td></tr>
+            <tr><td>Điểm hòa vốn / tháng</td><td id="outBe">135 phần (7.425.000 đ)</td></tr>
+            <tr class="tot"><td>Lợi nhuận dự kiến / tháng</td><td id="outProfit">5.015.539 đ</td></tr>
+            <tr><td>Nhận xét giá bán tự động</td><td id="outNote" class="warn">Nên tăng giá lên 59.000đ</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NỖI ĐAU -->
+<section aria-labelledby="pain-heading">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">Nghe quen không?</p>
+      <h2 id="pain-heading">Ba nỗi băn khoăn rất đời thường</h2>
+    </div>
+    <div class="pains">
+      <article class="card">
+        <div class="ico" aria-hidden="true">💸</div>
+        <h3>Lương về rồi lại hết</h3>
+        <p>Không ghi lại thì chỉ có cảm giác. Bạn không biết tháng này mình tiết kiệm được 5% hay 25% thu nhập, hay dòng tiền đang âm chỗ nào.</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">🍲</div>
+        <h3>Bán đồ ăn bằng "cảm giác"</h3>
+        <p>Quên tính 15–20% phần thịt xương, rau củ hao hụt khi sơ chế cùng tiền gas, điện, hộp đựng. Bán đắt hàng mà cuối tháng vẫn không dư.</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">📉</div>
+        <h3>Tự làm bảng nhưng bỏ dở</h3>
+        <p>File tự kẻ thì rối mắt, gõ nhầm dễ hỏng hàm. Bạn cần một bộ khung gọn gàng: ô nào nhập thì tô vàng, ô nào tính thì khóa gọn.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CÂU CHUYỆN TÁC GIẢ -->
+<section class="story" id="story" aria-labelledby="story-heading">
+  <div class="wrap story-grid">
+    <div>
+      <p class="eyebrow">Người làm ra bộ file này</p>
+      <h2 id="story-heading">Làm tài chính ban ngày, vào bếp và đọc sách cuối tuần</h2>
+      <p>Mình là chuyên viên tài chính, làm việc từ Thứ 2 đến Thứ 6. Cuối tuần mình thích vào bếp nấu ăn, pha ly trà hay cà phê, đọc vài chương sách rồi quay lại những trải nghiệm thực tế quanh chuyện tiền bạc và đời sống.</p>
+      <p>Nhìn bạn bè bán đồ ăn nhỏ lẻ, nhiều người nấu rất ngon nhưng chưa từng có bảng tính giá vốn có trừ hao hụt đàng hoàng. Còn quản lý chi tiêu gia đình thì ai cũng làm tốt hơn khi thấy rõ con số hằng tháng. Bộ Excel này là cái khung mình tự xây và dùng thật, nay tinh gọn lại để bạn mở lên là dùng được ngay.</p>
+      <blockquote>Quản lý tiền không cần phức tạp. Cần đều đặn và nhìn rõ con số của chính mình.</blockquote>
+    </div>
+    <div class="portrait">
+      <div class="portrait-top">
+        <div class="avatar" aria-hidden="true">L&amp;F</div>
+        <div>
+          <strong>Life &amp; Finance Studio</strong>
+          <span>Chuyên viên tài chính · Nội dung thực chiến</span>
+        </div>
+      </div>
+      <div class="pills">
+        <span class="pill">Tài chính cá nhân</span>
+        <span class="pill">Giá vốn F&amp;B</span>
+        <span class="pill">Nấu ăn</span>
+        <span class="pill">Đọc sách</span>
+        <span class="pill">Sống tối giản</span>
+      </div>
+      <div class="story-stats">
+        <div><b>3 Sheet</b><small>Gắn sẵn công thức</small></div>
+        <div><b>6 KPI</b><small>Tự tổng hợp năm</small></div>
+        <div><b>6 Biểu đồ</b><small>Cập nhật tức thì</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BÊN TRONG 3 SHEET -->
+<section id="inside" aria-labelledby="inside-heading">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">Đồng bộ 100% từ file Excel thực tế</p>
+      <h2 id="inside-heading">3 sheet, một quy trình quản trị trọn vẹn</h2>
+      <p class="lead">Chuyển từng tab để xem đúng các cột, công thức và bộ số liệu mẫu có thật trong file <code>Quan-Ly-Chi-Tieu-Va-Tinh-Gia-Von.xlsx</code>.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Xem trước 3 sheet Excel">
+      <button class="tab" type="button" role="tab" id="t1" aria-selected="true" aria-controls="p1">1 · Thu-Chi-Gia-Dinh</button>
+      <button class="tab" type="button" role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">2 · Tinh-Gia-Von-F&amp;B</button>
+      <button class="tab" type="button" role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">3 · Dashboard</button>
+    </div>
+
+    <!-- Sheet 1: Thu-Chi-Gia-Dinh -->
+    <div class="panel active" id="p1" role="tabpanel" aria-labelledby="t1">
+      <div>
+        <h3>Sheet 1: Thu - Chi gia đình (12 tháng)</h3>
+        <ul>
+          <li><b>4 nhóm rõ ràng từ T1 đến T12 + cột Cả năm:</b> Thu nhập (Lương, thu phụ, thu khác), Chi thiết yếu (5 mục), Chi không thiết yếu (2 mục), Tiết kiệm &amp; đầu tư (Tiết kiệm, đầu tư, quỹ khẩn cấp).</li>
+          <li><b>Dòng tiền còn lại tự tính:</b> <code>Thu - Chi - Tiết kiệm</code>, tự động tô đỏ cảnh báo nếu tháng nào bị âm.</li>
+          <li><b>Tỷ lệ tiết kiệm &amp; đầu tư thực tế:</b> có thanh tiến độ trực quan (Data Bar) và tính luôn <b>Tỷ lệ chi thiết yếu / thu nhập</b>.</li>
+          <li><b>Đánh giá tự động theo mục tiêu:</b> nhập mục tiêu ở ô B (mặc định 20%), hệ thống tự gắn nhãn xanh <b>Đạt</b> hoặc đỏ <b>Chưa đạt</b>.</li>
+        </ul>
+        <p class="legend"><i></i>Ô nền vàng nhạt (<code>#FFF8DC</code>) là ô nhập liệu, toàn bộ ô trắng/xám tự tính.</p>
+      </div>
+      <div class="sheet">
+        <div class="sheet-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><b>Thu-Chi-Gia-Dinh (Dữ liệu mẫu thực tế)</b></div>
+        <div class="target-bar">
+          <label for="inSavTarget">Thử đổi mục tiêu tiết kiệm (%):
+            <input id="inSavTarget" type="number" min="5" max="60" step="1" value="20" inputmode="numeric">
+          </label>
+          <span>Gợi ý chuẩn: 20% thu nhập</span>
+        </div>
+        <div class="scroll-wrap">
+          <div class="scroll-x">
+            <table class="wide-tbl">
+              <thead><tr><th>Hạng mục</th><th>T1</th><th>T2</th><th>T3</th><th>T4</th><th>Cả năm (12T)</th></tr></thead>
+              <tbody>
+                <tr class="sec"><td colspan="6">THU NHẬP</td></tr>
+                <tr><td>Lương</td><td class="in">18.000.000</td><td class="in">18.000.000</td><td class="in">18.000.000</td><td class="in">18.000.000</td><td>216.000.000</td></tr>
+                <tr><td>Thu nhập phụ (bán đồ ăn, affiliate...)</td><td class="in">1.500.000</td><td class="in">1.750.000</td><td class="in">1.600.000</td><td class="in">2.050.000</td><td>24.900.000</td></tr>
+                <tr class="tot"><td>Tổng thu nhập (gồm thu khác)</td><td>19.800.000</td><td>20.200.000</td><td>19.800.000</td><td>20.600.000</td><td>244.800.000</td></tr>
+                <tr class="sec"><td colspan="6">CHI TIÊU THIẾT YẾU &amp; KHÔNG THIẾT YẾU</td></tr>
+                <tr><td>Ăn uống</td><td class="in">4.200.000</td><td class="in">4.350.000</td><td class="in">4.100.000</td><td class="in">4.450.000</td><td>50.700.000</td></tr>
+                <tr class="tot"><td>Tổng chi thiết yếu (5 mục)</td><td>10.600.000</td><td>11.200.000</td><td>10.200.000</td><td>11.600.000</td><td>128.400.000</td></tr>
+                <tr class="tot"><td>Tổng chi không thiết yếu (2 mục)</td><td>2.400.000</td><td>2.700.000</td><td>2.200.000</td><td>2.900.000</td><td>29.400.000</td></tr>
+                <tr class="sec"><td colspan="6">TIẾT KIỆM &amp; ĐẦU TƯ</td></tr>
+                <tr class="tot"><td>Tổng tiết kiệm &amp; đầu tư (3 mục)</td><td>4.500.000</td><td>4.500.000</td><td>4.500.000</td><td>4.500.000</td><td>54.000.000</td></tr>
+                <tr class="sec"><td colspan="6">CHỈ SỐ TỰ ĐỘNG</td></tr>
+                <tr><td>Dòng tiền còn lại</td><td>2.300.000</td><td>1.800.000</td><td>2.900.000</td><td>1.600.000</td><td>33.000.000</td></tr>
+                <tr><td>Tỷ lệ tiết kiệm thực tế</td><td>22,7%</td><td>22,3%</td><td>22,7%</td><td>21,8%</td><td>22,1%</td></tr>
+                <tr><td>Tỷ lệ chi thiết yếu / thu nhập</td><td>53,5%</td><td>55,4%</td><td>51,5%</td><td>56,3%</td><td>52,5%</td></tr>
+                <tr>
+                  <td>Đánh giá so với mục tiêu (<span id="lblSavTarget">20%</span>)</td>
+                  <td class="ok" data-rate="22.7">Đạt</td>
+                  <td class="ok" data-rate="22.3">Đạt</td>
+                  <td class="ok" data-rate="22.7">Đạt</td>
+                  <td class="ok" data-rate="21.8">Đạt</td>
+                  <td class="ok" data-rate="22.1">Đạt</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="scroll-hint" aria-hidden="true">← Vuốt ngang xem cột Cả năm →</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sheet 2: Tinh-Gia-Von-F&B -->
+    <div class="panel" id="p2" role="tabpanel" aria-labelledby="t2">
+      <div>
+        <h3>Sheet 2: Tính giá vốn &amp; điểm hòa vốn F&amp;B</h3>
+        <ul>
+          <li><b>Thông số đầu vào:</b> Sản lượng dự kiến/tháng (300 phần), biên lợi nhuận mục tiêu (35% trên giá bán), giá bán hiện tại (55.000đ).</li>
+          <li><b>Phân bổ 5 khoản chi phí cố định/tháng:</b> Điện (1,2tr), Nước (300k), Gas (600k), Bao bì (1,5tr), Khác (500k) → Tổng <b>4.100.000đ</b>, chia đều vào từng phần ăn.</li>
+          <li><b>Bảng định lượng 9 cột tự tính hao hụt:</b> Sẵn 12 dòng nguyên liệu (9 dòng mẫu cơm gà + 3 dòng trống gắn sẵn công thức). Giá vốn thực đã cộng phần bỏ đi khi sơ chế.</li>
+          <li><b>10 chỉ số kết quả tự động:</b> Giá vốn/phần, Giá bán đề xuất (làm tròn 1.000đ), Lãi/phần, Biên lãi thực tế, Điểm hòa vốn (phần &amp; doanh thu), Lợi nhuận tháng và <b>Nhận xét giá bán tự động</b>.</li>
+        </ul>
+        <p class="side-note">Mỗi bảng tính chi tiết cho <b>một món ăn</b>. Bán nhiều món chỉ cần chuột phải tên sheet → chọn <i>Move or Copy</i> để nhân đôi.</p>
+      </div>
+      <div class="sheet">
+        <div class="sheet-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><b>Tinh-Gia-Von-F&amp;B (Ví dụ: Cơm gà · 9 cột)</b></div>
+        <div class="mini-kpis">
+          <div class="mini-kpi"><small>Giá vốn / phần</small><b>38.282 đ</b></div>
+          <div class="mini-kpi"><small>Giá đề xuất (35%)</small><b>59.000 đ</b></div>
+          <div class="mini-kpi"><small>Điểm hòa vốn</small><b>135 phần</b></div>
+        </div>
+        <div class="scroll-wrap">
+          <div class="scroll-x">
+            <table class="xl-tbl">
+              <thead>
+                <tr>
+                  <th>Nguyên liệu</th><th>ĐVT</th><th>Giá mua</th><th>Mua (thô)</th><th>Dùng được</th><th>Hao hụt</th><th>Giá vốn thực</th><th>ĐL / phần</th><th>CP / phần</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Đùi gà</td><td class="in">kg</td><td class="in">70.000</td><td class="in">5,000</td><td class="in">4,000</td><td>20,0%</td><td>87.500</td><td class="in">0,150</td><td>13.125</td></tr>
+                <tr><td>Gạo</td><td class="in">kg</td><td class="in">25.000</td><td class="in">10,000</td><td class="in">10,000</td><td>0,0%</td><td>25.000</td><td class="in">0,120</td><td>3.000</td></tr>
+                <tr><td>Rau củ</td><td class="in">kg</td><td class="in">30.000</td><td class="in">3,000</td><td class="in">2,550</td><td>15,0%</td><td>35.294</td><td class="in">0,060</td><td>2.118</td></tr>
+                <tr><td>Trứng</td><td class="in">quả</td><td class="in">3.500</td><td class="in">30,000</td><td class="in">30,000</td><td>0,0%</td><td>3.500</td><td class="in">0,500</td><td>1.750</td></tr>
+                <tr><td>Dưa leo, cà chua</td><td class="in">kg</td><td class="in">25.000</td><td class="in">3,000</td><td class="in">2,700</td><td>10,0%</td><td>27.778</td><td class="in">0,050</td><td>1.389</td></tr>
+                <tr class="tot"><td colspan="8">Tổng chi phí nguyên liệu / phần (đủ 9 nguyên liệu mẫu)</td><td>24.615</td></tr>
+                <tr><td colspan="8">Chi phí cố định phân bổ / phần (4.100.000đ / 300 phần)</td><td>13.667</td></tr>
+                <tr class="tot"><td colspan="8">Giá vốn / phần (Biến phí + Cố định phân bổ)</td><td>38.282</td></tr>
+                <tr class="hl"><td colspan="8">Giá bán đề xuất (Biên 35%, làm tròn 1.000đ)</td><td>59.000</td></tr>
+                <tr><td colspan="8">Lãi / phần tại giá bán hiện tại 55.000đ (Biên thực tế 30,4%)</td><td>16.718</td></tr>
+                <tr class="hl"><td colspan="8">Điểm hòa vốn / tháng (Doanh thu hòa vốn: 7.425.000đ)</td><td>135 phần</td></tr>
+                <tr class="tot"><td colspan="8">Lợi nhuận dự kiến / tháng (tại 300 phần, giá 55.000đ)</td><td>5.015.539</td></tr>
+                <tr><td colspan="8">Nhận xét giá bán tự động</td><td class="warn">Tăng lên 59.000đ</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="scroll-hint" aria-hidden="true">← Vuốt ngang xem đủ 9 cột định lượng &amp; hao hụt →</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sheet 3: Dashboard -->
+    <div class="panel" id="p3" role="tabpanel" aria-labelledby="t3">
+      <div>
+        <h3>Sheet 3: Dashboard tổng quan tự động</h3>
+        <ul>
+          <li><b>6 chỉ số KPI đầu trang:</b> Tổng thu nhập năm, Tổng chi tiêu năm, Tỷ lệ tiết kiệm năm, Giá vốn/phần, Giá bán đề xuất, Điểm hòa vốn/tháng.</li>
+          <li><b>3 biểu đồ tài chính gia đình:</b> Biểu đồ cột Thu – Chi thiết yếu – Tiết kiệm 12 tháng; Biểu đồ đường Tỷ lệ tiết kiệm thực tế so với đường mục tiêu 20%; Biểu đồ cột Dòng tiền còn lại mỗi tháng (tự đổi đỏ nếu âm).</li>
+          <li><b>3 biểu đồ phân tích cơ cấu &amp; giá bán F&amp;B:</b> Biểu đồ tròn cơ cấu chi tiêu &amp; tiết kiệm cả năm; Biểu đồ tròn cơ cấu chi phí từng nguyên liệu; Biểu đồ cột chồng so sánh cấu trúc 1 phần ở <b>giá hiện tại (55k)</b> với <b>giá đề xuất (59k)</b>.</li>
+          <li><b>Chỉ để xem, không cần sửa:</b> Toàn bộ số liệu link động từ 2 sheet đầu.</li>
+        </ul>
+      </div>
+      <div class="sheet" aria-label="Minh họa Dashboard 6 chỉ số và biểu đồ">
+        <div class="sheet-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><b>Dashboard (6 KPI &amp; 6 Biểu đồ tự động)</b></div>
+        <div class="kpis">
+          <div class="kpi"><small>Tổng thu nhập năm</small><b>244,8 tr</b></div>
+          <div class="kpi"><small>Tổng chi tiêu năm</small><b>157,8 tr</b></div>
+          <div class="kpi"><small>Tỷ lệ tiết kiệm năm</small><b>22,1%</b></div>
+          <div class="kpi"><small>Giá vốn / phần</small><b>38.282 đ</b></div>
+          <div class="kpi"><small>Giá bán đề xuất</small><b>59.000 đ</b></div>
+          <div class="kpi"><small>Điểm hòa vốn / tháng</small><b>135 phần</b></div>
+        </div>
+        <div class="charts">
+          <div class="chart">
+            <h4>1. Thu nhập · Chi thiết yếu · Tiết kiệm (T1–T6)</h4>
+            <div class="bars" aria-hidden="true">
+              <div><span class="c1" style="height:82%"></span><span class="c2" style="height:44%"></span><span class="c3" style="height:19%"></span></div>
+              <div><span class="c1" style="height:84%"></span><span class="c2" style="height:46%"></span><span class="c3" style="height:19%"></span></div>
+              <div><span class="c1" style="height:82%"></span><span class="c2" style="height:42%"></span><span class="c3" style="height:19%"></span></div>
+              <div><span class="c1" style="height:86%"></span><span class="c2" style="height:48%"></span><span class="c3" style="height:19%"></span></div>
+              <div><span class="c1" style="height:84%"></span><span class="c2" style="height:45%"></span><span class="c3" style="height:19%"></span></div>
+              <div><span class="c1" style="height:83%"></span><span class="c2" style="height:41%"></span><span class="c3" style="height:19%"></span></div>
+            </div>
+            <ul class="chart-leg">
+              <li><i style="background:var(--excel)"></i>Thu nhập</li>
+              <li><i style="background:#E8A33D"></i>Chi thiết yếu</li>
+              <li><i style="background:#3C7DD9"></i>Tiết kiệm &amp; ĐT</li>
+            </ul>
+          </div>
+          <div class="chart">
+            <h4>2. Cơ cấu chi tiêu &amp; tiết kiệm cả năm</h4>
+            <div class="pie-row">
+              <div class="pie" role="img" aria-label="Thiết yếu 60,6%, Không thiết yếu 13,9%, Tiết kiệm 25,5%"></div>
+              <ul class="pie-leg">
+                <li><i style="background:#E8A33D"></i>Thiết yếu <b>60,6%</b></li>
+                <li><i style="background:#D96C5B"></i>Không thiết yếu <b>13,9%</b></li>
+                <li><i style="background:#3C7DD9"></i>Tiết kiệm &amp; ĐT <b>25,5%</b></li>
+              </ul>
+            </div>
+          </div>
+          <div class="chart" style="grid-column:1/-1">
+            <h4>3. Cấu trúc 1 phần cơm gà: Giá hiện tại (55k) vs Giá đề xuất (59k)</h4>
+            <div class="stack-bars">
+              <div class="sbar-col">
+                <div class="sbar-track" aria-hidden="true">
+                  <span style="height:44.8%;background:#E8A33D"></span>
+                  <span style="height:24.8%;background:#8E9AAF"></span>
+                  <span style="height:30.4%;background:var(--excel)"></span>
+                </div>
+                <b>55.000 đ</b>
+                <small>Lãi 16.718đ (30,4%)</small>
+              </div>
+              <div class="sbar-col">
+                <div class="sbar-track" aria-hidden="true">
+                  <span style="height:41.7%;background:#E8A33D"></span>
+                  <span style="height:23.2%;background:#8E9AAF"></span>
+                  <span style="height:35.1%;background:var(--excel)"></span>
+                </div>
+                <b>59.000 đ</b>
+                <small>Lãi 20.718đ (35,1%)</small>
+              </div>
+            </div>
+            <ul class="chart-leg" style="justify-content:center;margin-top:.6rem">
+              <li><i style="background:#E8A33D"></i>Nguyên liệu 24.615đ</li>
+              <li><i style="background:#8E9AAF"></i>Cố định phân bổ 13.667đ</li>
+              <li><i style="background:var(--excel)"></i>Lợi nhuận / phần</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BẢNG GIÁ -->
+<section class="pricing-sec" id="pricing" aria-labelledby="pricing-heading">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">Bảng giá minh bạch</p>
+      <h2 id="pricing-heading">Thử trước, thấy hợp rồi hãy nâng cấp</h2>
+      <p class="lead">Trả một lần duy nhất. Không thu phí gia hạn hằng tháng.</p>
+    </div>
+    <div class="pricing">
+      <article class="plan">
+        <h3>Bản Dùng Thử Miễn Phí</h3>
+        <div class="price">0đ</div>
+        <p style="color:var(--muted);font-size:.94rem">Phù hợp để bạn làm quen cấu trúc nhập liệu ô vàng nhạt.</p>
+        <ul>
+          <li>Sheet <b>Thu-Chi-Gia-Dinh</b> (bản rút gọn)</li>
+          <li>Công thức tự tính tỷ lệ tiết kiệm &amp; đánh giá mục tiêu</li>
+          <li>Hướng dẫn sử dụng ngắn gọn từng bước</li>
+          <li class="no">Sheet Tính giá vốn, hao hụt &amp; điểm hòa vốn F&amp;B</li>
+          <li class="no">Sheet Dashboard 6 KPI &amp; 6 biểu đồ tự động</li>
+        </ul>
+        <button class="btn btn-ghost btn-block" type="button" data-open="free">Tải bản dùng thử miễn phí</button>
+        <p class="fine">Tải trực tiếp hoặc nhận link qua email, không spam.</p>
+      </article>
+
+      <article class="plan featured">
+        <span class="badge">Phổ biến nhất</span>
+        <h3>Gói Toàn Diện Pro</h3>
+        <div class="price"><span id="priceText">199.000đ</span> <small>/ trả một lần</small></div>
+        <span class="value-anchor">Chỉ bằng vài ly cà phê để tránh bán lỗ hàng trăm suất đồ ăn</span>
+        <ul>
+          <li><b>Sheet Thu-Chi-Gia-Dinh (đủ 12 tháng):</b> 4 nhóm thu chi, dòng tiền còn lại &amp; Data Bar</li>
+          <li><b>Sheet Tinh-Gia-Von-F&amp;B:</b> 9 cột định lượng hao hụt, phân bổ cố định, giá đề xuất &amp; điểm hòa vốn</li>
+          <li><b>Sheet Dashboard tự động:</b> 6 KPI tổng quan và 6 biểu đồ cột, đường, tròn, cột chồng</li>
+          <li>File <b>Hướng dẫn sử dụng chi tiết</b> kèm ví dụ mẫu cơm gà hoàn chỉnh</li>
+          <li><b>Cập nhật miễn phí</b> các phiên bản nâng cấp về sau qua email</li>
+        </ul>
+        <button class="btn btn-bronze btn-block" type="button" data-open="buy">Mua Gói Toàn Diện Pro · VietQR</button>
+        <div class="plan-trust">
+          <span>✓ Thanh toán chuyển khoản VietQR an toàn, đối soát tự động theo mã đơn.</span>
+          <span>✓ Giao file <code>.xlsx</code> + hướng dẫn qua email trong 15 phút – 2 giờ.</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ ACCORDION -->
+<section id="faq" aria-labelledby="faq-heading">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">Câu hỏi thường gặp</p>
+      <h2 id="faq-heading">Giải đáp nhanh trước khi tải</h2>
+    </div>
+    <div class="faq" id="faqList">
+      <div class="faq-item open">
+        <button class="faq-btn" type="button" aria-expanded="true" aria-controls="faq1" id="fq1">
+          <span>File dùng được trên phiên bản Excel nào?</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-panel" id="faq1" role="region" aria-labelledby="fq1">
+          <div class="faq-inner"><p>File định dạng <code>.xlsx</code> tiêu chuẩn, chạy mượt từ Microsoft Excel 2010 trở lên (Windows và Mac) và Microsoft 365. Google Sheets hoặc LibreOffice vẫn mở được dữ liệu, tuy nhiên khuyến nghị dùng Microsoft Excel để hiển thị đúng định dạng Data Bar và trọn vẹn 6 biểu đồ Dashboard.</p></div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq2" id="fq2">
+          <span>Mình không rành hàm Excel thì có dùng được không?</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-panel" id="faq2" role="region" aria-labelledby="fq2">
+          <div class="faq-inner"><p>Hoàn toàn dùng được. Toàn bộ công thức đã gắn sẵn. Bạn chỉ cần điền số của mình vào các ô nền <b>vàng nhạt</b> (lương, chi phí, giá mua nguyên liệu, khối lượng sau sơ chế...), tất cả các ô còn lại và Dashboard sẽ tự nhảy số.</p></div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq3" id="fq3">
+          <span>Quán mình bán nhiều món thì tính giá vốn thế nào?</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-panel" id="faq3" role="region" aria-labelledby="fq3">
+          <div class="faq-inner"><p>Mỗi sheet <code>Tinh-Gia-Von-F&amp;B</code> được thiết kế chuyên sâu cho một món (có sẵn 12 dòng nguyên liệu và có thể chèn thêm dòng). Nếu quán bán nhiều món, bạn chỉ cần chuột phải vào tên sheet → chọn <b>Move or Copy</b> → tích <i>Create a copy</i> rồi đổi tên thành từng món riêng.</p></div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq4" id="fq4">
+          <span>Thanh toán xong bao lâu nhận được file và cập nhật ra sao?</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-panel" id="faq4" role="region" aria-labelledby="fq4">
+          <div class="faq-inner"><p>Ngay sau khi bạn chuyển khoản đúng mã đơn VietQR, bộ file đầy đủ cùng hướng dẫn chi tiết sẽ được gửi tới email bạn đã đăng ký (thường trong vòng 15 phút – 2 giờ). Khi có bản nâng cấp mới, mình sẽ gửi lại miễn phí về chính email đó. Bạn nên lưu 1 bản gốc dự phòng trước khi nhập số thật.</p></div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq5" id="fq5">
+          <span>Nếu lỡ ghi nhầm nội dung chuyển khoản thì xử lý thế nào?</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-panel" id="faq5" role="region" aria-labelledby="fq5">
+          <div class="faq-inner"><p>Đừng lo, bạn chỉ cần chụp ảnh biên lai chuyển khoản và gửi qua email hoặc Zalo hỗ trợ hiển thị ngay trong biên nhận đơn hàng. Mình sẽ đối soát thủ công và gửi file cho bạn trong ngày.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA CUỐI -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="final">
+      <h2>Bắt đầu nhìn rõ dòng tiền từ tháng này</h2>
+      <p>Chỉ mất khoảng 15 phút nhập số liệu tháng đầu tiên. Từ tháng sau, mọi quyết định chi tiêu và định giá bán đều có con số rõ ràng làm điểm tựa.</p>
+      <div class="final-cta">
+        <button class="btn btn-bronze" type="button" data-open="buy">Mua Gói Toàn Diện Pro</button>
+        <button class="btn btn-light" type="button" data-open="free">Tải bản dùng thử miễn phí</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Life &amp; Finance Studio</strong></p>
+    <p>Công cụ quản lý tài chính nội bộ, mang tính tham khảo và giáo dục. Đây không phải lời khuyên đầu tư cá nhân hóa, dịch vụ kế toán hay tư vấn thuế.</p>
+    <p>© <span id="year"></span> Life &amp; Finance Studio</p>
+  </div>
+</footer>
+
+<!-- Sticky CTA Mobile -->
+<div class="sticky" id="sticky" aria-label="Hành động nhanh">
+  <button class="btn btn-ghost" type="button" data-open="free">Dùng thử 0đ</button>
+  <button class="btn btn-bronze" type="button" data-open="buy" id="stickyBuyBtn">Mua Pro · 199k</button>
+</div>
+
+<!-- MODAL 1: TẢI BẢN DÙNG THỬ MIỄN PHÍ -->
+<dialog id="dlgFree" aria-labelledby="dfT">
+  <div class="dlg">
+    <button class="x" type="button" data-close aria-label="Đóng hộp thoại">×</button>
+    <div id="freeStep1">
+      <h3 id="dfT">Tải bản dùng thử miễn phí</h3>
+      <p class="dlg-sub">Để lại email để nhận link tải bản rút gọn kèm hướng dẫn sử dụng và thông báo cập nhật mới.</p>
+      <form id="freeForm" novalidate>
+        <label for="freeEmail">Email nhận link tải</label>
+        <input type="email" id="freeEmail" name="email" autocomplete="email" inputmode="email" placeholder="ban@example.com" required>
+        <div class="hp" aria-hidden="true"><label>Đừng điền ô này<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="err" id="freeErr" role="alert"></div>
+        <button class="btn btn-primary btn-block" type="submit" id="freeBtn">Gửi link tải qua email</button>
+      </form>
+      <div class="divider">hoặc tải ngay không cần đợi</div>
+      <button class="btn btn-ghost btn-block" type="button" id="freeDirectBtn">Tải trực tiếp file mẫu (.xlsx)</button>
+      <p class="fine" id="freeDirectNote">File định dạng .xlsx sạch, không macro, không mật khẩu.</p>
+    </div>
+    <div id="freeStep2" class="hidden">
+      <h3>Đã xác nhận yêu cầu!</h3>
+      <div class="receipt" role="status" aria-live="polite">
+        <strong id="freeTitleOk">Cảm ơn bạn đã đăng ký bản dùng thử</strong>
+        <p id="freeMsg"></p>
+      </div>
+      <a class="btn btn-bronze btn-block hidden" id="freeDl" href="#" download>Tải xuống file dùng thử (.xlsx)</a>
+      <button class="btn btn-ghost btn-block" type="button" data-close style="margin-top:.65rem">Quay lại trang giới thiệu</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- MODAL 2: MUA GÓI TOÀN DIỆN PRO (VIETQR ĐỘNG) -->
+<dialog id="dlgBuy" aria-labelledby="dbT">
+  <div class="dlg">
+    <button class="x" type="button" data-close aria-label="Đóng hộp thoại">×</button>
+
+    <!-- Bước 1: Nhập email -->
+    <div id="buyStep1">
+      <h3 id="dbT">Đặt mua Gói Toàn Diện Pro</h3>
+      <p class="dlg-sub">Nhập email chính xác để nhận file Excel đầy đủ 3 sheet + hướng dẫn. Bước sau sẽ hiện mã VietQR tự động.</p>
+      <div class="order-summary">
+        <div>
+          <strong>Bộ Excel Quản Lý Chi Tiêu &amp; Giá Vốn F&amp;B</strong>
+          <div style="font-size:.8rem;color:var(--muted)">3 sheet · 6 biểu đồ · Cập nhật miễn phí</div>
+        </div>
+        <span id="dlgPriceText">199.000đ</span>
+      </div>
+      <form id="buyForm" novalidate>
+        <label for="buyEmail">Email nhận file (.xlsx)</label>
+        <input type="email" id="buyEmail" name="email" autocomplete="email" inputmode="email" placeholder="ban@example.com" required>
+        <div class="hp" aria-hidden="true"><label>Đừng điền ô này<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="err" id="buyErr" role="alert"></div>
+        <button class="btn btn-bronze btn-block" type="submit">Tạo mã VietQR thanh toán</button>
+        <p class="fine">Thanh toán chuyển khoản ngân hàng 24/7. Không cần thẻ tín dụng.</p>
+      </form>
+    </div>
+
+    <!-- Bước 2: Mã VietQR & Copy 1 chạm -->
+    <div id="buyStep2" class="hidden">
+      <h3>Quét mã VietQR để thanh toán</h3>
+      <p class="dlg-sub">Số tiền và nội dung chuyển khoản đã được điền tự động trong mã QR.</p>
+      <div id="qrBox" class="qr"></div>
+      <table class="bank" id="bankTable" aria-label="Thông tin chuyển khoản"></table>
+      <div class="notice" id="memoNote">Giữ nguyên <b>nội dung chuyển khoản</b> để hệ thống đối soát và gửi file nhanh nhất.</div>
+      <ol class="steps">
+        <li>Mở ứng dụng ngân hàng, quét mã VietQR ở trên (hoặc bấm <b>Sao chép</b> từng dòng).</li>
+        <li>Kiểm tra đúng số tiền và mã đơn trong nội dung chuyển khoản rồi xác nhận.</li>
+        <li id="deliverStep">Sau khi nhận tiền, file được gửi tới email của bạn trong 15 phút – 2 giờ.</li>
+      </ol>
+      <button class="btn btn-primary btn-block" type="button" id="paidBtn">Tôi đã chuyển khoản xong</button>
+    </div>
+
+    <!-- Bước 3: Biên nhận xác nhận -->
+    <div id="buyStep3" class="hidden">
+      <h3>Đã ghi nhận thanh toán!</h3>
+      <div class="receipt" role="status" aria-live="polite">
+        <strong>Mã đơn hàng: <span id="rcCode"></span></strong>
+        <p>Email nhận file: <b id="rcEmail"></b></p>
+        <p>Số tiền: <b id="rcAmount"></b></p>
+        <p id="rcDeliver" style="margin-top:.45rem"></p>
+      </div>
+      <p class="dlg-sub" id="rcSupport"></p>
+      <button class="btn btn-primary btn-block" type="button" data-close>Hoàn tất &amp; đóng</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   CẤU HÌNH SẢN PHẨM — CHỦ SHOP ĐIỀN THÔNG TIN THẬT TRƯỚC KHI ĐĂNG
+   ===================================================================== */
+const CONFIG = {
+  PRICE: 199000,                 // Giá Gói Toàn Diện Pro (VNĐ)
+  BANK_ID: '',                   // Mã ngân hàng VietQR, VD: 'VCB', 'MB', 'TCB', 'ACB', 'VPB', 'TPB'
+  ACCOUNT_NO: '',                // Số tài khoản nhận tiền
+  ACCOUNT_NAME: '',              // Tên chủ tài khoản (VIẾT HOA, KHÔNG DẤU)
+  ORDER_PREFIX: 'LFSPRO',        // Tiền tố mã đơn trong nội dung chuyển khoản
+  FREE_FILE_URL: 'files/Ban-Dung-Thu-Thu-Chi.xlsx',           // Link file mẫu rút gọn, VD: 'files/Ban-Dung-Thu-Thu-Chi.xlsx'
+  FORM_ENDPOINT: '',             // Webhook n8n / Formspree nhận email đăng ký dùng thử (POST JSON)
+  ORDER_WEBHOOK: '',             // Webhook n8n nhận đơn mua & xác nhận thanh toán (POST JSON)
+  DELIVERY_NOTE: 'Sau khi đối soát thành công, bộ file đầy đủ + hướng dẫn sẽ được gửi tới email của bạn trong 15 phút – 2 giờ.',
+  SUPPORT_CONTACT: ''            // Kênh hỗ trợ nếu cần đối soát nhanh, VD: 'Zalo 09xx.xxx.xxx hoặc hotro@domain.com'
+};
+
+(function(){
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const fmt = n => Math.round(n).toLocaleString('vi-VN');
+  const validEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+
+  /* Khởi tạo giá trị động từ CONFIG */
+  $('#year').textContent = new Date().getFullYear();
+  const priceFormatted = fmt(CONFIG.PRICE) + 'đ';
+  const priceShort = Math.round(CONFIG.PRICE / 1000) + 'k';
+  $('#priceText').textContent = priceFormatted;
+  $('#dlgPriceText').textContent = priceFormatted;
+  $('#stickyBuyBtn').textContent = 'Mua Pro · ' + priceShort;
+  $('#deliverStep').textContent = CONFIG.DELIVERY_NOTE;
+
+  /* Toast thông báo gọn */
+  let toastTimer = null;
+  function showToast(msg){
+    const t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  /* Copy 1 chạm (hỗ trợ cả in-app browser TikTok / Facebook) */
+  async function copyText(text){
+    if(navigator.clipboard && window.isSecureContext){
+      try { await navigator.clipboard.writeText(text); return true; } catch(_) {}
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch(_) {}
+    ta.remove();
+    return ok;
+  }
+
+  /* 1. Interactive Mini-Calculator ở Hero (đúng công thức tao_file_excel.py) */
+  const BASE_NL = 24614.869281; // Tổng đúng của 9 nguyên liệu cơm gà trong Sheet 2
+  const BASE_FIXED = 4100000;   // Tổng 5 chi phí cố định / tháng
+  function updateHeroCalc(){
+    const qty = Math.max(1, Number($('#inQty').value) || 300);
+    const marginPct = Math.min(85, Math.max(1, Number($('#inMargin').value) || 35));
+    const curPrice = Math.max(1000, Number($('#inPrice').value) || 55000);
+    const fixedPer = BASE_FIXED / qty;
+    const cogs = BASE_NL + fixedPer;
+    const recPrice = Math.ceil((cogs / (1 - marginPct / 100)) / 1000) * 1000;
+    const profitMo = (curPrice - BASE_NL) * qty - BASE_FIXED;
+
+    $('#outNl').textContent = fmt(BASE_NL) + ' đ';
+    $('#outFix').textContent = fmt(fixedPer) + ' đ';
+    $('#outCogs').textContent = fmt(cogs) + ' đ';
+    $('#outRec').textContent = fmt(recPrice) + ' đ';
+
+    if(curPrice > BASE_NL){
+      const beUnits = Math.ceil(BASE_FIXED / (curPrice - BASE_NL));
+      $('#outBe').textContent = fmt(beUnits) + ' phần (' + fmt(beUnits * curPrice) + ' đ)';
+    }else{
+      $('#outBe').textContent = 'Giá bán <= biến phí';
+    }
+
+    const pEl = $('#outProfit');
+    pEl.textContent = fmt(profitMo) + ' đ';
+    pEl.style.color = profitMo < 0 ? 'var(--bad-fg)' : 'var(--forest-d)';
+
+    const noteEl = $('#outNote');
+    if(curPrice >= recPrice){
+      noteEl.textContent = 'Đạt biên lợi nhuận mục tiêu';
+      noteEl.className = 'ok';
+    }else{
+      noteEl.textContent = 'Nên tăng giá lên ' + fmt(recPrice) + 'đ';
+      noteEl.className = 'warn';
+    }
+  }
+  ['inQty','inMargin','inPrice'].forEach(id => $('#' + id).addEventListener('input', updateHeroCalc));
+  $('#resetCalc').addEventListener('click', () => {
+    $('#inQty').value = 300; $('#inMargin').value = 35; $('#inPrice').value = 55000;
+    updateHeroCalc();
+    showToast('Đã đặt lại số liệu mẫu cơm gà');
+  });
+  updateHeroCalc();
+
+  /* Tương tác đổi mục tiêu tiết kiệm ở Sheet 1 */
+  $('#inSavTarget').addEventListener('input', e => {
+    const tgt = Math.min(80, Math.max(1, Number(e.target.value) || 20));
+    $('#lblSavTarget').textContent = tgt + '%';
+    $$('#p1 [data-rate]').forEach(cell => {
+      const rate = parseFloat(cell.dataset.rate);
+      const ok = rate >= tgt;
+      cell.textContent = ok ? 'Đạt' : 'Chưa đạt';
+      cell.className = ok ? 'ok' : 'bad';
+    });
+  });
+
+  /* 2. Tabs 3 Sheet (hỗ trợ bàn phím chuẩn ARIA) */
+  const tabs = $$('.tab');
+  function selectTab(t){
+    tabs.forEach(x => {
+      const on = x === t;
+      x.setAttribute('aria-selected', String(on));
+      x.tabIndex = on ? 0 : -1;
+      $('#' + x.getAttribute('aria-controls')).classList.toggle('active', on);
+    });
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => selectTab(t));
+    t.addEventListener('keydown', e => {
+      let next = null;
+      if(e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+      else if(e.key === 'ArrowLeft') next = tabs[(i + tabs.length - 1) % tabs.length];
+      else if(e.key === 'Home') next = tabs[0];
+      else if(e.key === 'End') next = tabs[tabs.length - 1];
+      if(!next) return;
+      e.preventDefault();
+      next.focus();
+      selectTab(next);
+    });
+  });
+
+  /* 3. Smooth FAQ Accordion */
+  $$('.faq-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      $$('.faq-item.open').forEach(other => {
+        if(other !== item){
+          other.classList.remove('open');
+          $('.faq-btn', other).setAttribute('aria-expanded', 'false');
+        }
+      });
+      item.classList.toggle('open', !isOpen);
+      btn.setAttribute('aria-expanded', String(!isOpen));
+    });
+  });
+
+  /* 4. Thanh Sticky CTA trên Mobile */
+  const sticky = $('#sticky'), hero = $('.hero'), pricing = $('#pricing');
+  if('IntersectionObserver' in window){
+    let pastHero = false, atPricing = false;
+    const upd = () => sticky.classList.toggle('show', pastHero && !atPricing);
+    new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; upd(); }).observe(hero);
+    new IntersectionObserver(([e]) => { atPricing = e.isIntersecting; upd(); }, { threshold: .12 }).observe(pricing);
+  }
+
+  /* 5. Quản lý Modal */
+  const dlgFree = $('#dlgFree'), dlgBuy = $('#dlgBuy');
+  function openDlg(d){
+    if(typeof d.showModal === 'function') d.showModal();
+    else d.setAttribute('open', '');
+  }
+  function closeDlg(d){
+    if(typeof d.close === 'function') d.close();
+    else d.removeAttribute('open');
+  }
+  $$('[data-open]').forEach(btn => btn.addEventListener('click', () => {
+    if(btn.dataset.open === 'free'){
+      resetFree(); openDlg(dlgFree);
+      setTimeout(() => $('#freeEmail').focus(), 60);
+    } else {
+      resetBuy(); openDlg(dlgBuy);
+      setTimeout(() => $('#buyEmail').focus(), 60);
+    }
+  }));
+  $$('dialog').forEach(d => {
+    d.addEventListener('click', e => { if(e.target === d) closeDlg(d); });
+    $$('[data-close]', d).forEach(b => b.addEventListener('click', () => closeDlg(d)));
+  });
+
+  async function postJSON(url, data){
+    const r = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+  }
+
+  /* 6. Luồng Dùng Thử Miễn Phí (Email + Tải trực tiếp) */
+  function resetFree(){
+    $('#freeStep1').classList.remove('hidden');
+    $('#freeStep2').classList.add('hidden');
+    $('#freeErr').textContent = '';
+    $('#freeBtn').disabled = false;
+    $('#freeBtn').textContent = 'Gửi link tải qua email';
+    $('#freeDirectNote').textContent = CONFIG.FREE_FILE_URL
+      ? 'File định dạng .xlsx sạch, không macro, tải ngay chỉ với 1 chạm.'
+      : 'Bản rút gọn đang được đóng gói — bạn có thể để lại email ở trên để nhận sớm nhất.';
+  }
+
+  $('#freeDirectBtn').addEventListener('click', () => {
+    if(CONFIG.FREE_FILE_URL){
+      const a = document.createElement('a');
+      a.href = CONFIG.FREE_FILE_URL;
+      a.download = '';
+      document.body.appendChild(a); a.click(); a.remove();
+      $('#freeStep1').classList.add('hidden');
+      $('#freeStep2').classList.remove('hidden');
+      $('#freeTitleOk').textContent = 'Đang tải xuống bản dùng thử...';
+      $('#freeMsg').textContent = 'Nếu trình duyệt chưa tự tải file, bạn hãy bấm nút bên dưới nhé.';
+      const dl = $('#freeDl');
+      dl.href = CONFIG.FREE_FILE_URL;
+      dl.classList.remove('hidden');
+      showToast('Đang tải file dùng thử (.xlsx)');
+    } else {
+      $('#freeErr').textContent = 'Link tải trực tiếp đang được cập nhật. Bạn nhập email bên trên để mình gửi ngay khi mở nhé.';
+      $('#freeEmail').focus();
+    }
+  });
+
+  $('#freeForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.target, email = f.email.value.trim();
+    if(f.website.value) return;
+    if(!validEmail(email)){
+      $('#freeErr').textContent = 'Email chưa đúng định dạng, bạn kiểm tra lại nhé.';
+      f.email.focus();
+      return;
+    }
+    $('#freeErr').textContent = '';
+    const btn = $('#freeBtn');
+    btn.disabled = true; btn.textContent = 'Đang xác nhận...';
+    try{
+      if(CONFIG.FORM_ENDPOINT){
+        await postJSON(CONFIG.FORM_ENDPOINT, { email, source: 'landing-free', at: new Date().toISOString() });
+      }
+    }catch(_){
+      $('#freeErr').textContent = 'Kết nối tạm gián đoạn, bạn thử lại sau ít giây nhé.';
+      btn.disabled = false; btn.textContent = 'Gửi link tải qua email';
+      return;
+    }
+    $('#freeStep1').classList.add('hidden');
+    $('#freeStep2').classList.remove('hidden');
+    const dl = $('#freeDl');
+    $('#freeTitleOk').textContent = 'Đăng ký thành công!';
+    if(CONFIG.FREE_FILE_URL){
+      $('#freeMsg').textContent = 'Cảm ơn bạn! Link tải cũng đã sẵn sàng bên dưới (đồng thời gửi tới ' + email + ').';
+      dl.href = CONFIG.FREE_FILE_URL;
+      dl.classList.remove('hidden');
+    } else {
+      $('#freeMsg').textContent = 'Cảm ơn bạn! Mình sẽ gửi bản dùng thử kèm hướng dẫn tới ' + email + ' trong thời gian sớm nhất.';
+      dl.classList.add('hidden');
+    }
+  });
+
+  /* 7. Luồng Mua Gói Toàn Diện Pro + VietQR Động + Copy 1 chạm */
+  let order = null;
+  function resetBuy(){
+    $('#buyStep1').classList.remove('hidden');
+    $('#buyStep2').classList.add('hidden');
+    $('#buyStep3').classList.add('hidden');
+    $('#buyErr').textContent = '';
+    $('#paidBtn').disabled = false;
+  }
+  function newOrderCode(){
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const arr = crypto.getRandomValues(new Uint8Array(6));
+    return CONFIG.ORDER_PREFIX + [...arr].map(x => chars[x % chars.length]).join('');
+  }
+  const bankReady = () => Boolean(CONFIG.BANK_ID && CONFIG.ACCOUNT_NO && CONFIG.ACCOUNT_NAME);
+
+  function buildBankRow(label, displayVal, copyVal){
+    const tr = document.createElement('tr');
+    const td1 = document.createElement('td');
+    td1.textContent = label;
+    const td2 = document.createElement('td');
+    const box = document.createElement('div');
+    box.className = 'bank-val';
+    const b = document.createElement('b');
+    b.textContent = displayVal;
+    box.appendChild(b);
+    if(copyVal){
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy';
+      btn.textContent = 'Sao chép';
+      btn.setAttribute('aria-label', 'Sao chép ' + label);
+      btn.addEventListener('click', async () => {
+        const ok = await copyText(copyVal);
+        if(ok){
+          btn.textContent = 'Đã chép ✓';
+          btn.classList.add('copied');
+          showToast('Đã sao chép ' + label.toLowerCase());
+        } else {
+          btn.textContent = 'Chép tay';
+        }
+        setTimeout(() => {
+          btn.textContent = 'Sao chép';
+          btn.classList.remove('copied');
+        }, 1800);
+      });
+      box.appendChild(btn);
+    }
+    td2.appendChild(box);
+    tr.append(td1, td2);
+    return tr;
+  }
+
+  $('#buyForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target, email = f.email.value.trim();
+    if(f.website.value) return;
+    if(!validEmail(email)){
+      $('#buyErr').textContent = 'Email nhận file chưa hợp lệ, bạn kiểm tra lại nhé.';
+      f.email.focus();
+      return;
+    }
+    order = { orderCode: newOrderCode(), email, amount: CONFIG.PRICE, product: 'Goi-Toan-Dien-Pro', at: new Date().toISOString() };
+    $('#buyStep1').classList.add('hidden');
+    $('#buyStep2').classList.remove('hidden');
+
+    const qr = $('#qrBox'), tbl = $('#bankTable');
+    qr.textContent = ''; tbl.textContent = '';
+
+    if(bankReady()){
+      qr.textContent = 'Đang tạo mã VietQR...';
+      const img = new Image();
+      img.alt = 'Mã VietQR chuyển khoản ' + fmt(order.amount) + ' đồng - Nội dung ' + order.orderCode;
+      img.loading = 'eager';
+      img.decoding = 'async';
+      img.src = 'https://img.vietqr.io/image/' +
+        encodeURIComponent(CONFIG.BANK_ID) + '-' +
+        encodeURIComponent(CONFIG.ACCOUNT_NO) +
+        '-compact2.png?amount=' + encodeURIComponent(order.amount) +
+        '&addInfo=' + encodeURIComponent(order.orderCode) +
+        '&accountName=' + encodeURIComponent(CONFIG.ACCOUNT_NAME);
+      img.onload = () => { qr.textContent = ''; qr.appendChild(img); };
+      img.onerror = () => { qr.textContent = 'Không tải được ảnh VietQR. Bạn vui lòng sao chép thông tin chuyển khoản bên dưới nhé.'; };
+
+      tbl.append(
+        buildBankRow('Ngân hàng', CONFIG.BANK_ID),
+        buildBankRow('Số tài khoản', CONFIG.ACCOUNT_NO, CONFIG.ACCOUNT_NO),
+        buildBankRow('Chủ tài khoản', CONFIG.ACCOUNT_NAME),
+        buildBankRow('Số tiền', fmt(order.amount) + 'đ', String(order.amount)),
+        buildBankRow('Nội dung CK', order.orderCode, order.orderCode)
+      );
+      $('#memoNote').innerHTML = 'Giữ nguyên nội dung <b>' + order.orderCode + '</b> để mình đối soát và gửi file nhanh nhất.';
+      $('#paidBtn').disabled = false;
+    } else {
+      qr.innerHTML = '<div style="padding:.6rem;color:var(--muted);font-size:.9rem"><b>Cổng VietQR chưa cấu hình tài khoản nhận tiền.</b><br>Chủ trang vui lòng điền <code>BANK_ID</code>, <code>ACCOUNT_NO</code>, <code>ACCOUNT_NAME</code> trong khối <code>CONFIG</code> ở cuối file <code>index.html</code>.</div>';
+      tbl.append(
+        buildBankRow('Gói sản phẩm', 'Gói Toàn Diện Pro'),
+        buildBankRow('Số tiền', fmt(order.amount) + 'đ', String(order.amount)),
+        buildBankRow('Mã đơn dự kiến', order.orderCode, order.orderCode)
+      );
+      $('#memoNote').textContent = 'Sau khi điền thông tin ngân hàng trong CONFIG, mã VietQR động sẽ tự hiển thị tại đây.';
+      $('#paidBtn').disabled = true;
+    }
+
+    if(CONFIG.ORDER_WEBHOOK){
+      postJSON(CONFIG.ORDER_WEBHOOK, { ...order, status: 'created' }).catch(() => {});
+    }
+  });
+
+  $('#paidBtn').addEventListener('click', () => {
+    if(!order) return;
+    $('#paidBtn').disabled = true;
+    if(CONFIG.ORDER_WEBHOOK){
+      postJSON(CONFIG.ORDER_WEBHOOK, { ...order, status: 'customer_confirmed_paid' }).catch(() => {});
+    }
+    $('#rcCode').textContent = order.orderCode;
+    $('#rcEmail').textContent = order.email;
+    $('#rcAmount').textContent = fmt(order.amount) + 'đ';
+    $('#rcDeliver').textContent = CONFIG.DELIVERY_NOTE;
+    $('#rcSupport').textContent = CONFIG.SUPPORT_CONTACT
+      ? 'Cần đối soát gấp hoặc hỗ trợ thêm? Liên hệ: ' + CONFIG.SUPPORT_CONTACT
+      : 'Bạn nên chụp màn hình mã đơn này lại để tiện tra cứu khi cần hỗ trợ.';
+    $('#buyStep2').classList.add('hidden');
+    $('#buyStep3').classList.remove('hidden');
+  });
+})();
+</script>
+</body>
+</html>
