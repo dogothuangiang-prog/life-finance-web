@@ -259,6 +259,12 @@ header{position:sticky;top:0;z-index:30;background:rgba(247,241,229,.94);backdro
 .chip{display:inline-block;padding:.05rem .5rem;border-radius:999px;background:#FFF1D6;border:1px solid #EBCB8F;color:#6B4A12;font-size:.74rem;font-weight:700}
 .soon-badge{background:var(--forest)}
 .plan-course{border-style:dashed}
+.commit{margin-top:1.6rem;padding:1.25rem 1.3rem;border:1.5px solid var(--line);border-left:5px solid var(--bronze);border-radius:14px;background:#fff}
+.commit-title{display:block;font-family:var(--serif);font-size:1.12rem;color:var(--forest-d)}
+.commit-for{font-family:var(--sans);font-size:.8rem;font-weight:600;color:var(--muted)}
+.commit-quote{margin:.6rem 0 .5rem;font-size:1rem;color:var(--ink)}
+.commit-list{list-style:none;display:grid;gap:.3rem;font-size:.88rem;color:var(--muted)}
+.commit-list li::before{content:"•";color:var(--bronze-d);margin-right:.5rem}
 .yt-link{display:block;text-align:center;margin-top:.7rem;font-size:.88rem;color:var(--forest)}
 .price{font-family:var(--serif);font-size:2.45rem;color:var(--forest-d);margin:.55rem 0 .2rem;line-height:1.1}
 .price small{font-family:var(--sans);font-size:.88rem;color:var(--muted);font-weight:500}
@@ -404,8 +410,8 @@ input[type=email]:focus,input[type=text]:focus{outline:3px solid rgba(148,101,45
       <h1>Cuối tháng vẫn <em>không biết tiền đi đâu</em>? Bán một suất cơm cũng chưa rõ <em>lời bao nhiêu</em>?</h1>
       <p class="lead">Một file Excel gồm 3 sheet gắn sẵn toàn bộ công thức: theo dõi thu chi 12 tháng, định lượng giá vốn có tính hao hụt, tự tính điểm hòa vốn và Dashboard 6 biểu đồ. Chỉ điền ô vàng nhạt, kết quả tự chạy.</p>
       <div class="hero-cta">
-        <button class="btn btn-bronze" type="button" data-open="buy">Mua Gói Toàn Diện Pro</button>
-        <button class="btn btn-ghost" type="button" data-open="free">Tải bản dùng thử miễn phí</button>
+        <button class="btn btn-bronze" type="button" data-open="free">Tải ngay bản Lite miễn phí</button>
+        <button class="btn btn-ghost" type="button" data-open="buy">Xem bộ Pro</button>
       </div>
       <ul class="trust">
         <li>3 sheet công thức có sẵn</li>
@@ -785,6 +791,15 @@ input[type=email]:focus,input[type=text]:focus{outline:3px solid rgba(148,101,45
         <a class="yt-link hidden" id="ytLink" href="#" target="_blank" rel="noopener noreferrer">Xem kênh YouTube</a>
       </article>
     </div>
+    <aside class="commit" aria-labelledby="commit-title">
+      <strong class="commit-title" id="commit-title">Cam kết minh bạch &amp; giới hạn rõ ràng <span class="commit-for">(áp dụng cho Tầng 2 &amp; Tầng 3)</span></strong>
+      <p class="commit-quote">Toàn bộ công cụ và bài giảng được đúc kết từ tư duy Kiểm toán, Kế toán, Kiểm soát nội bộ &amp; Quản trị rủi ro cấp Tập đoàn, thiết kế riêng cho cá nhân và hộ kinh doanh nhỏ áp dụng ngay trong 3 phút/ngày.</p>
+      <ul class="commit-list">
+        <li>Phần nào chưa hoàn thiện được ghi rõ là "Đang hoàn thiện" hoặc "Sắp ra mắt".</li>
+        <li>Công cụ hỗ trợ ghi chép và theo dõi, không phải tư vấn đầu tư, kế toán hay thuế cá nhân hóa.</li>
+        <li>Bản Lite tải miễn phí, không bắt buộc mua gì.</li>
+      </ul>
+    </aside>
   </div>
 </section>
 
@@ -893,18 +908,18 @@ input[type=email]:focus,input[type=text]:focus{outline:3px solid rgba(148,101,45
   <div class="dlg">
     <button class="x" type="button" data-close aria-label="Đóng hộp thoại">×</button>
     <div id="freeStep1">
-      <h3 id="dfT">Tải bản dùng thử miễn phí</h3>
-      <p class="dlg-sub">Để lại email để nhận link tải bản rút gọn kèm hướng dẫn sử dụng và thông báo cập nhật mới.</p>
+      <h3 id="dfT">Tải bản Lite miễn phí</h3>
+      <p class="dlg-sub">Bấm một lần là tải ngay file .xlsx, không cần đăng ký.</p>
+      <button class="btn btn-bronze btn-block" type="button" id="freeDirectBtn">Tải ngay file Lite (.xlsx)</button>
+      <p class="fine" id="freeDirectNote">File định dạng .xlsx sạch, không macro, không mật khẩu.</p>
+      <div class="divider">hoặc nhận link + hướng dẫn qua email</div>
       <form id="freeForm" novalidate>
         <label for="freeEmail">Email nhận link tải</label>
         <input type="email" id="freeEmail" name="email" autocomplete="email" inputmode="email" placeholder="ban@example.com" required>
         <div class="hp" aria-hidden="true"><label>Đừng điền ô này<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <div class="err" id="freeErr" role="alert"></div>
-        <button class="btn btn-primary btn-block" type="submit" id="freeBtn">Gửi link tải qua email</button>
+        <button class="btn btn-ghost btn-block" type="submit" id="freeBtn">Gửi link tải qua email</button>
       </form>
-      <div class="divider">hoặc tải ngay không cần đợi</div>
-      <button class="btn btn-ghost btn-block" type="button" id="freeDirectBtn">Tải trực tiếp file mẫu (.xlsx)</button>
-      <p class="fine" id="freeDirectNote">File định dạng .xlsx sạch, không macro, không mật khẩu.</p>
     </div>
     <div id="freeStep2" class="hidden">
       <h3>Đã xác nhận yêu cầu!</h3>
