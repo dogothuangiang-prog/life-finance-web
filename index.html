@@ -136,6 +136,19 @@ header{position:sticky;top:0;z-index:30;background:rgba(247,241,229,.94);backdro
 .hero .lead{margin:1rem 0 1.45rem}
 .hero-cta{display:flex;flex-wrap:wrap;gap:.75rem}
 .hero-cta .btn{flex:1 1 auto}
+.lite-promise{margin-top:.85rem;font-size:.98rem;color:var(--forest-d)}
+.lite-promise b{color:var(--bronze-d)}
+.lite-mock{margin-top:1rem;border:1px solid var(--line);border-radius:12px;background:var(--porcelain);overflow:hidden;box-shadow:0 4px 14px rgba(20,53,40,.08)}
+.lm-bar{display:flex;align-items:center;gap:.6rem;padding:.45rem .75rem;background:var(--forest-l);font-size:.78rem;color:var(--forest-d)}
+.lm-bar .dots{display:inline-flex;gap:4px}.lm-bar .dots i{width:8px;height:8px;border-radius:50%;background:#C9BFA8;display:block}
+.lite-mock table{width:100%;border-collapse:collapse;font-size:.84rem}
+.lite-mock th,.lite-mock td{padding:.34rem .6rem;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.lite-mock th:first-child,.lite-mock td:first-child{text-align:left;white-space:normal}
+.lite-mock th{background:var(--excel);color:#fff;font-weight:600}
+.lite-mock td.in{background:#FFF7D6}
+.lite-mock tr.res td{font-weight:700;background:var(--forest-l)}
+.lite-mock td.neg{background:#F8D7D2;color:#A12A1B}
+.lm-note{padding:.4rem .75rem;font-size:.76rem;color:var(--muted)}
 .trust{display:flex;flex-wrap:wrap;gap:.45rem 1.25rem;margin-top:1.35rem;font-size:.9rem;color:var(--muted);list-style:none}
 .trust li::before{content:"✓";color:var(--forest);font-weight:700;margin-right:.38rem}
 
@@ -412,6 +425,21 @@ input[type=email]:focus,input[type=text]:focus{outline:3px solid rgba(148,101,45
       <div class="hero-cta">
         <button class="btn btn-bronze" type="button" data-open="free">Tải ngay bản Lite miễn phí</button>
         <button class="btn btn-ghost" type="button" data-open="buy">Xem bộ Pro</button>
+      </div>
+      <p class="lite-promise"><b>Tải miễn phí trong 3 giây</b> — Dùng được ngay để soi lỗ hổng dòng tiền tháng này.</p>
+      <div class="lite-mock" role="img" aria-label="Xem trước file Lite: bảng Theo dõi Thu - Chi gia đình, dòng tiền còn lại tháng 2 âm được tô đỏ (số mẫu minh họa)">
+        <div class="lm-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><b>Thu-Chi-Gia-Dinh.xlsx · bản Lite 0đ</b></div>
+        <table aria-hidden="true">
+          <thead><tr><th>Hạng mục (triệu đồng)</th><th>T1</th><th>T2</th><th>T3</th></tr></thead>
+          <tbody>
+            <tr><td>Tổng thu nhập</td><td class="in">22,0</td><td class="in">22,0</td><td class="in">23,5</td></tr>
+            <tr><td>Chi tiêu thiết yếu</td><td class="in">12,5</td><td class="in">12,8</td><td class="in">12,6</td></tr>
+            <tr><td>Chi tiêu khác</td><td class="in">4,2</td><td class="in">5,1</td><td class="in">4,0</td></tr>
+            <tr><td>Tiết kiệm &amp; đầu tư</td><td class="in">4,4</td><td class="in">4,4</td><td class="in">4,7</td></tr>
+            <tr class="res"><td>Dòng tiền còn lại</td><td>0,9</td><td class="neg">−0,3 ⚠</td><td>2,2</td></tr>
+          </tbody>
+        </table>
+        <p class="lm-note">Ô vàng là ô bạn nhập; dòng cuối tự tính và tự tô đỏ khi tháng nào bị âm. Số liệu mẫu minh họa.</p>
       </div>
       <ul class="trust">
         <li>3 sheet công thức có sẵn</li>
@@ -1062,6 +1090,21 @@ const CONFIG = {
   $('#stickyBuyBtn').textContent = 'Mua Pro · ' + priceShort;
   $('#deliverStep').textContent = CONFIG.DELIVERY_NOTE;
 
+  /* Nhận diện kênh khách đến: ?src=tiktok | youtube | fb | cong-dong (hoặc utm_source). Chỉ lưu nhãn kênh, không dữ liệu cá nhân. */
+  const CHANNEL = (function(){
+    const alias = { tiktok:'tiktok', tt:'tiktok', youtube:'youtube', yt:'youtube', fb:'fb', facebook:'fb', reels:'fb',
+                    'cong-dong':'cong-dong', congdong:'cong-dong', community:'cong-dong', zalo:'cong-dong', group:'cong-dong' };
+    let ch = '';
+    try{
+      const q = new URLSearchParams(location.search);
+      const raw = (q.get('src') || q.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 24);
+      if(raw) ch = alias[raw] || 'other';
+      if(ch) sessionStorage.setItem('lfs_channel', ch);
+      else ch = sessionStorage.getItem('lfs_channel') || '';
+    }catch(_){}
+    return ch || 'direct';
+  })();
+
   /* Toast thông báo gọn */
   let toastTimer = null;
   function showToast(msg){
@@ -1245,6 +1288,7 @@ const CONFIG = {
 
   $('#freeDirectBtn').addEventListener('click', () => {
     if(CONFIG.FREE_FILE_URL){
+      if(CONFIG.FORM_ENDPOINT){ postJSON(CONFIG.FORM_ENDPOINT, { source: 'landing-free-download', channel: CHANNEL, at: new Date().toISOString() }).catch(() => {}); }
       const a = document.createElement('a');
       a.href = CONFIG.FREE_FILE_URL;
       a.download = '';
@@ -1277,7 +1321,7 @@ const CONFIG = {
     btn.disabled = true; btn.textContent = 'Đang xác nhận...';
     try{
       if(CONFIG.FORM_ENDPOINT){
-        await postJSON(CONFIG.FORM_ENDPOINT, { email, source: 'landing-free', at: new Date().toISOString() });
+        await postJSON(CONFIG.FORM_ENDPOINT, { email, source: 'landing-free', channel: CHANNEL, at: new Date().toISOString() });
       }
     }catch(_){
       $('#freeErr').textContent = 'Kết nối tạm gián đoạn, bạn thử lại sau ít giây nhé.';
@@ -1330,7 +1374,7 @@ const CONFIG = {
     btn.disabled = true; btn.textContent = 'Đang gửi...';
     try{
       await postJSON(endpoint, {
-        email, source: 'landing-course', who: f.who.value,
+        email, source: 'landing-course', channel: CHANNEL, who: f.who.value,
         note: (f.note.value || '').trim().slice(0, 300), consent: true, at: new Date().toISOString()
       });
     }catch(_){
@@ -1405,7 +1449,7 @@ const CONFIG = {
       f.email.focus();
       return;
     }
-    order = { orderCode: newOrderCode(), email, amount: CONFIG.PRICE, product: 'Goi-Toan-Dien-Pro', at: new Date().toISOString() };
+    order = { orderCode: newOrderCode(), email, amount: CONFIG.PRICE, product: 'Goi-Toan-Dien-Pro', channel: CHANNEL, at: new Date().toISOString() };
     $('#buyStep1').classList.add('hidden');
     $('#buyStep2').classList.remove('hidden');
 
