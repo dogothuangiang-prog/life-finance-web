@@ -249,8 +249,17 @@ header{position:sticky;top:0;z-index:30;background:rgba(247,241,229,.94);backdro
 .pricing-sec{background:var(--porcelain);border-block:1px solid var(--line)}
 .pricing{display:grid;gap:1.4rem;margin-top:2rem}
 .plan{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:1.85rem 1.45rem;display:flex;flex-direction:column;position:relative}
-.plan.featured{order:-1;border:2px solid var(--forest);box-shadow:0 20px 46px rgba(20,53,40,.14);background:linear-gradient(180deg,#FFFCF6 0%,#FFFFFF 35%)}
+.plan.featured{order:0;border:2px solid var(--forest);box-shadow:0 20px 46px rgba(20,53,40,.14);background:linear-gradient(180deg,#FFFCF6 0%,#FFFFFF 35%)}
 .badge{position:absolute;top:-13px;left:1.45rem;background:var(--bronze);color:#fff;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.3rem .85rem;border-radius:999px}
+.tier{display:inline-block;align-self:flex-start;margin-bottom:.55rem;font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--bronze-d)}
+.plan h3{font-size:1.18rem;line-height:1.3}
+.plan-sub{color:var(--muted);font-size:.94rem;margin-top:.45rem}
+.price-soon{font-size:1.5rem}
+.plan li.soon::before{content:"◔";color:var(--bronze-d)}
+.chip{display:inline-block;padding:.05rem .5rem;border-radius:999px;background:#FFF1D6;border:1px solid #EBCB8F;color:#6B4A12;font-size:.74rem;font-weight:700}
+.soon-badge{background:var(--forest)}
+.plan-course{border-style:dashed}
+.yt-link{display:block;text-align:center;margin-top:.7rem;font-size:.88rem;color:var(--forest)}
 .price{font-family:var(--serif);font-size:2.45rem;color:var(--forest-d);margin:.55rem 0 .2rem;line-height:1.1}
 .price small{font-family:var(--sans);font-size:.88rem;color:var(--muted);font-weight:500}
 .value-anchor{display:inline-block;margin-top:.3rem;font-size:.84rem;color:var(--bronze);font-weight:600}
@@ -302,6 +311,11 @@ dialog[open]{animation:modalIn .2s ease}
 .order-summary strong{color:var(--forest-d)}
 .order-summary span{font-family:var(--serif);font-size:1.15rem;font-weight:700;color:var(--forest-d)}
 label{display:block;font-weight:700;font-size:.88rem;margin:.8rem 0 .3rem;color:var(--forest-d)}
+textarea,select{width:100%;padding:.6rem .9rem;border:1.5px solid var(--line);border-radius:10px;font:1rem var(--sans);background:#fff;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+textarea:focus,select:focus{outline:3px solid rgba(148,101,45,.25);border-color:var(--bronze)}
+.consent{display:flex;gap:.55rem;align-items:flex-start;font-weight:500;font-size:.88rem;color:var(--muted);margin:.9rem 0 .2rem}
+.consent input{margin-top:.25rem;width:18px;height:18px;flex:none}
 input[type=email],input[type=text]{width:100%;min-height:48px;padding:.6rem .9rem;border:1.5px solid var(--line);border-radius:10px;font:1rem var(--sans);background:#fff;color:var(--ink)}
 input[type=email]:focus,input[type=text]:focus{outline:3px solid rgba(148,101,45,.25);border-color:var(--bronze)}
 .err{color:var(--bad-fg);font-size:.86rem;margin:.4rem 0 .5rem;min-height:1.2em;font-weight:500}
@@ -335,7 +349,7 @@ input[type=email]:focus,input[type=text]:focus{outline:3px solid rgba(148,101,45
   .hero-cta .btn{flex:0 0 auto}
   .pains{grid-template-columns:repeat(3,1fr)}
   .pricing{grid-template-columns:1fr 1fr}
-  .plan.featured{order:0}
+  .plan-course{grid-column:1/-1}
   .kpis{grid-template-columns:repeat(3,1fr)}
   .charts{grid-template-columns:1.25fr 1fr}
   .story-grid{grid-template-columns:1.15fr .85fr}
@@ -353,6 +367,10 @@ input[type=email]:focus,input[type=text]:focus{outline:3px solid rgba(148,101,45
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+@media (min-width:1000px){
+  .pricing{grid-template-columns:repeat(3,1fr);align-items:stretch}
+  .plan-course{grid-column:auto}
 }
 </style>
 </head>
@@ -704,47 +722,67 @@ input[type=email]:focus,input[type=text]:focus{outline:3px solid rgba(148,101,45
   </div>
 </section>
 
-<!-- BẢNG GIÁ -->
+<!-- 3 TẦNG GIÁ TRỊ -->
 <section class="pricing-sec" id="pricing" aria-labelledby="pricing-heading">
   <div class="wrap">
     <div class="center">
-      <p class="eyebrow">Bảng giá minh bạch</p>
-      <h2 id="pricing-heading">Thử trước, thấy hợp rồi hãy nâng cấp</h2>
-      <p class="lead">Trả một lần duy nhất. Không thu phí gia hạn hằng tháng.</p>
+      <p class="eyebrow">3 tầng giá trị</p>
+      <h2 id="pricing-heading">Đi từng bước: miễn phí → công cụ Pro → đào tạo thực chiến</h2>
+      <p class="lead">Bắt đầu bằng file miễn phí. Cần kiểm soát sâu hơn thì dùng bộ Pro. Muốn học cách nghĩ của người từng làm hệ thống cấp Tập đoàn thì đăng ký nhận thông báo khóa học.</p>
     </div>
     <div class="pricing">
       <article class="plan">
-        <h3>Bản Dùng Thử Miễn Phí</h3>
+        <span class="tier">Tầng 1 · Miễn phí</span>
+        <h3>File Excel Quản lý Dòng tiền Cá nhân (Bản Lite)</h3>
         <div class="price">0đ</div>
-        <p style="color:var(--muted);font-size:.94rem">Phù hợp để bạn làm quen cấu trúc nhập liệu ô vàng nhạt.</p>
+        <p class="plan-sub">Làm quen cách nhập liệu ô vàng nhạt và nhìn thấy tỷ lệ tiết kiệm thật của mình.</p>
         <ul>
-          <li>Sheet <b>Thu-Chi-Gia-Dinh</b> (bản rút gọn)</li>
-          <li>Công thức tự tính tỷ lệ tiết kiệm &amp; đánh giá mục tiêu</li>
+          <li>Sheet <b>Thu-Chi-Gia-Dinh</b> bản rút gọn 6 tháng</li>
+          <li>Tự tính tỷ lệ tiết kiệm &amp; đánh giá Đạt / Chưa đạt theo mục tiêu</li>
           <li>Hướng dẫn sử dụng ngắn gọn từng bước</li>
-          <li class="no">Sheet Tính giá vốn, hao hụt &amp; điểm hòa vốn F&amp;B</li>
-          <li class="no">Sheet Dashboard 6 KPI &amp; 6 biểu đồ tự động</li>
+          <li class="no">Giá vốn F&amp;B, điểm hòa vốn và Dashboard (có ở Tầng 2)</li>
         </ul>
-        <button class="btn btn-ghost btn-block" type="button" data-open="free">Tải bản dùng thử miễn phí</button>
+        <button class="btn btn-ghost btn-block" type="button" data-open="free">Tải ngay bản Lite miễn phí</button>
         <p class="fine">Tải trực tiếp hoặc nhận link qua email, không spam.</p>
       </article>
 
       <article class="plan featured">
         <span class="badge">Phổ biến nhất</span>
-        <h3>Gói Toàn Diện Pro</h3>
+        <span class="tier">Tầng 2 · Công cụ Pro</span>
+        <h3>Bộ Excel Quản trị Dòng tiền &amp; Kiểm soát Thuế 2026 cho Cá nhân &amp; Hộ kinh doanh</h3>
         <div class="price"><span id="priceText">199.000đ</span> <small>/ trả một lần</small></div>
         <span class="value-anchor">Chỉ bằng vài ly cà phê để tránh bán lỗ hàng trăm suất đồ ăn</span>
         <ul>
           <li><b>Sheet Thu-Chi-Gia-Dinh (đủ 12 tháng):</b> 4 nhóm thu chi, dòng tiền còn lại &amp; Data Bar</li>
-          <li><b>Sheet Tinh-Gia-Von-F&amp;B:</b> 9 cột định lượng hao hụt, phân bổ cố định, giá đề xuất &amp; điểm hòa vốn</li>
-          <li><b>Sheet Dashboard tự động:</b> 6 KPI tổng quan và 6 biểu đồ cột, đường, tròn, cột chồng</li>
+          <li><b>Sheet Tinh-Gia-Von-F&amp;B:</b> định lượng hao hụt, phân bổ chi phí cố định, giá đề xuất &amp; điểm hòa vốn</li>
+          <li><b>Sheet Dashboard tự động:</b> 6 KPI tổng quan và 6 biểu đồ</li>
           <li>File <b>Hướng dẫn sử dụng chi tiết</b> kèm ví dụ mẫu cơm gà hoàn chỉnh</li>
+          <li class="soon"><b>Phần Kiểm soát Thuế 2026</b> (theo dõi doanh thu, chuẩn bị sổ sách kê khai): <span class="chip">Đang hoàn thiện</span> sẽ thông báo qua email khi sẵn sàng</li>
           <li><b>Cập nhật miễn phí</b> các phiên bản nâng cấp về sau qua email</li>
         </ul>
-        <button class="btn btn-bronze btn-block" type="button" data-open="buy">Mua Gói Toàn Diện Pro · VietQR</button>
+        <button class="btn btn-bronze btn-block" type="button" data-open="buy">Mua Bộ Pro · VietQR</button>
         <div class="plan-trust">
           <span>✓ Thanh toán chuyển khoản VietQR an toàn, đối soát tự động theo mã đơn.</span>
           <span>✓ Giao file <code>.xlsx</code> + hướng dẫn qua email trong 15 phút – 2 giờ.</span>
+          <span>Công cụ hỗ trợ ghi chép và theo dõi, không thay thế tư vấn thuế; quy định thuế thay đổi theo văn bản hiện hành.</span>
         </div>
+      </article>
+
+      <article class="plan plan-course">
+        <span class="badge soon-badge">Sắp ra mắt</span>
+        <span class="tier">Tầng 3 · Đào tạo YouTube</span>
+        <h3>Khóa học Kỹ năng Thực chiến Tài chính – Kiểm soát Nội bộ cấp Tập đoàn</h3>
+        <div class="price price-soon">Chưa mở bán</div>
+        <p class="plan-sub">Dành cho ai muốn tự dựng "hệ thống kiểm soát" cho ví tiền, gia đình hoặc quán nhỏ, thay vì chỉ có một file Excel.</p>
+        <ul>
+          <li>5 chuyên đề theo 5 trụ cột: <b>Kiểm toán, Kế toán, Kiểm soát nội bộ, Quản trị rủi ro, Tài chính</b></li>
+          <li>Chuyển quy trình cấp Tập đoàn thành việc làm được ngay cho <b>cá nhân và hộ kinh doanh</b></li>
+          <li>Đào tạo qua <b>YouTube</b>, đi kèm công cụ Excel để thực hành</li>
+          <li>Đăng ký để <b>nhận thông báo khi mở</b> và được tư vấn lộ trình phù hợp</li>
+        </ul>
+        <button class="btn btn-primary btn-block" type="button" data-open="course">Đăng ký nhận thông báo &amp; tư vấn</button>
+        <p class="fine">Chưa có ngày mở và học phí. Đăng ký không bắt buộc mua gì.</p>
+        <a class="yt-link hidden" id="ytLink" href="#" target="_blank" rel="noopener noreferrer">Xem kênh YouTube</a>
       </article>
     </div>
   </div>
@@ -807,6 +845,15 @@ input[type=email]:focus,input[type=text]:focus{outline:3px solid rgba(148,101,45
           <div class="faq-inner"><p>Đừng lo, bạn chỉ cần chụp ảnh biên lai chuyển khoản và gửi qua email hoặc Zalo hỗ trợ hiển thị ngay trong biên nhận đơn hàng. Mình sẽ đối soát thủ công và gửi file cho bạn trong ngày.</p></div>
         </div>
       </div>
+      <div class="faq-item">
+        <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq6" id="fq6">
+          <span>Khóa học khi nào mở? Phần Kiểm soát Thuế 2026 đã có chưa?</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-panel" id="faq6" role="region" aria-labelledby="fq6">
+          <div class="faq-inner"><p>Khóa học đang trong giai đoạn chuẩn bị, chưa có ngày mở bán và học phí; bạn đăng ký ở Tầng 3 để nhận thông báo và được tư vấn lộ trình. Bộ Pro hiện gồm 3 sheet nêu ở Tầng 2; phần Kiểm soát Thuế 2026 đang được hoàn thiện và sẽ thông báo qua email khi sẵn sàng. Công cụ chỉ hỗ trợ ghi chép, không thay thế tư vấn thuế.</p></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -866,6 +913,42 @@ input[type=email]:focus,input[type=text]:focus{outline:3px solid rgba(148,101,45
         <p id="freeMsg"></p>
       </div>
       <a class="btn btn-bronze btn-block hidden" id="freeDl" href="#" download>Tải xuống file dùng thử (.xlsx)</a>
+      <button class="btn btn-ghost btn-block" type="button" data-close style="margin-top:.65rem">Quay lại trang giới thiệu</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- MODAL: ĐĂNG KÝ NHẬN THÔNG BÁO KHÓA HỌC -->
+<dialog id="dlgCourse" aria-labelledby="dcT">
+  <div class="dlg">
+    <button class="x" type="button" data-close aria-label="Đóng hộp thoại">×</button>
+    <div id="courseStep1">
+      <h3 id="dcT">Đăng ký nhận thông báo &amp; tư vấn khóa học</h3>
+      <p class="dlg-sub">Khóa học Kỹ năng Thực chiến Tài chính – Kiểm soát Nội bộ cấp Tập đoàn (qua YouTube) đang chuẩn bị. Để lại email, mình báo ngay khi mở và tư vấn lộ trình phù hợp.</p>
+      <form id="courseForm" novalidate>
+        <label for="courseEmail">Email nhận thông báo</label>
+        <input type="email" id="courseEmail" name="email" autocomplete="email" inputmode="email" placeholder="ban@example.com" required>
+        <label for="courseWho">Bạn là</label>
+        <select id="courseWho" name="who">
+          <option value="ca-nhan-gia-dinh">Cá nhân / gia đình</option>
+          <option value="chu-ho-kinh-doanh">Chủ hộ kinh doanh / quán nhỏ</option>
+          <option value="khac">Khác</option>
+        </select>
+        <label for="courseNote">Bạn đang vướng nhất ở đâu? (không bắt buộc)</label>
+        <textarea id="courseNote" name="note" maxlength="300" placeholder="Ví dụ: cuối tháng không biết tiền đi đâu, chưa biết giá vốn quán..."></textarea>
+        <label class="consent"><input type="checkbox" id="courseConsent" name="consent"> <span>Mình đồng ý nhận thông báo và để lại email để được liên hệ tư vấn về khóa học.</span></label>
+        <div class="hp" aria-hidden="true"><label>Đừng điền ô này<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="err" id="courseErr" role="alert"></div>
+        <button class="btn btn-primary btn-block" type="submit" id="courseBtn">Đăng ký nhận thông báo</button>
+        <p class="fine">Chỉ dùng email để thông báo khóa học. Không bắt buộc mua gì.</p>
+      </form>
+    </div>
+    <div id="courseStep2" class="hidden">
+      <h3>Đã ghi nhận đăng ký!</h3>
+      <div class="receipt" role="status" aria-live="polite">
+        <strong>Cảm ơn bạn đã quan tâm</strong>
+        <p id="courseMsg"></p>
+      </div>
       <button class="btn btn-ghost btn-block" type="button" data-close style="margin-top:.65rem">Quay lại trang giới thiệu</button>
     </div>
   </div>
@@ -941,6 +1024,8 @@ const CONFIG = {
   ORDER_PREFIX: 'LFSPRO',        // Tiền tố mã đơn trong nội dung chuyển khoản
   FREE_FILE_URL: 'files/Ban-Dung-Thu-Thu-Chi.xlsx',           // Link file mẫu rút gọn, VD: 'files/Ban-Dung-Thu-Thu-Chi.xlsx'
   FORM_ENDPOINT: '',             // Webhook n8n / Formspree nhận email đăng ký dùng thử (POST JSON)
+  COURSE_ENDPOINT: '',           // Nơi nhận đăng ký khóa học (POST JSON); để trống thì dùng FORM_ENDPOINT. Cả hai trống = hộp thoại báo chưa mở đăng ký
+  YOUTUBE_URL: '',               // Link kênh YouTube (hiện nút "Xem kênh YouTube" ở Tầng 3 khi có)
   ORDER_WEBHOOK: '',             // Webhook n8n nhận đơn mua & xác nhận thanh toán (POST JSON)
   DELIVERY_NOTE: 'Sau khi đối soát thành công, bộ file đầy đủ + hướng dẫn sẽ được gửi tới email của bạn trong 15 phút – 2 giờ.',
   SUPPORT_CONTACT: ''            // Kênh hỗ trợ nếu cần đối soát nhanh, VD: 'Zalo 09xx.xxx.xxx hoặc hotro@domain.com'
@@ -1096,7 +1181,7 @@ const CONFIG = {
   }
 
   /* 5. Quản lý Modal */
-  const dlgFree = $('#dlgFree'), dlgBuy = $('#dlgBuy');
+  const dlgFree = $('#dlgFree'), dlgBuy = $('#dlgBuy'), dlgCourse = $('#dlgCourse');
   function openDlg(d){
     if(typeof d.showModal === 'function') d.showModal();
     else d.setAttribute('open', '');
@@ -1109,6 +1194,9 @@ const CONFIG = {
     if(btn.dataset.open === 'free'){
       resetFree(); openDlg(dlgFree);
       setTimeout(() => $('#freeEmail').focus(), 60);
+    } else if(btn.dataset.open === 'course'){
+      resetCourse(); openDlg(dlgCourse);
+      setTimeout(() => $('#courseEmail').focus(), 60);
     } else {
       resetBuy(); openDlg(dlgBuy);
       setTimeout(() => $('#buyEmail').focus(), 60);
@@ -1193,6 +1281,51 @@ const CONFIG = {
       $('#freeMsg').textContent = 'Cảm ơn bạn! Mình sẽ gửi bản dùng thử kèm hướng dẫn tới ' + email + ' trong thời gian sớm nhất.';
       dl.classList.add('hidden');
     }
+  });
+
+  /* 6b. Đăng ký nhận thông báo & tư vấn khóa học (Tầng 3) */
+  if(CONFIG.YOUTUBE_URL){ const y = $('#ytLink'); y.href = CONFIG.YOUTUBE_URL; y.classList.remove('hidden'); }
+  function resetCourse(){
+    $('#courseStep1').classList.remove('hidden');
+    $('#courseStep2').classList.add('hidden');
+    $('#courseErr').textContent = '';
+    $('#courseBtn').disabled = false;
+    $('#courseBtn').textContent = 'Đăng ký nhận thông báo';
+  }
+  $('#courseForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.target, email = f.email.value.trim();
+    if(f.website.value) return;
+    if(!validEmail(email)){
+      $('#courseErr').textContent = 'Email chưa đúng định dạng, bạn kiểm tra lại nhé.';
+      f.email.focus();
+      return;
+    }
+    if(!f.consent.checked){
+      $('#courseErr').textContent = 'Bạn tick đồng ý nhận thông báo để mình lưu đăng ký nhé.';
+      return;
+    }
+    const endpoint = CONFIG.COURSE_ENDPOINT || CONFIG.FORM_ENDPOINT;
+    if(!endpoint){
+      $('#courseErr').textContent = 'Đăng ký khóa học chưa được mở trên trang này' + (CONFIG.SUPPORT_CONTACT ? ' — bạn liên hệ: ' + CONFIG.SUPPORT_CONTACT : ', bạn quay lại sau nhé') + '.';
+      return;
+    }
+    $('#courseErr').textContent = '';
+    const btn = $('#courseBtn');
+    btn.disabled = true; btn.textContent = 'Đang gửi...';
+    try{
+      await postJSON(endpoint, {
+        email, source: 'landing-course', who: f.who.value,
+        note: (f.note.value || '').trim().slice(0, 300), consent: true, at: new Date().toISOString()
+      });
+    }catch(_){
+      $('#courseErr').textContent = 'Kết nối tạm gián đoạn, bạn thử lại sau ít giây nhé.';
+      btn.disabled = false; btn.textContent = 'Đăng ký nhận thông báo';
+      return;
+    }
+    $('#courseStep1').classList.add('hidden');
+    $('#courseStep2').classList.remove('hidden');
+    $('#courseMsg').textContent = 'Mình đã ghi nhận ' + email + '. Khi khóa học sẵn sàng, mình sẽ gửi thông báo và liên hệ tư vấn lộ trình cho bạn.';
   });
 
   /* 7. Luồng Mua Gói Toàn Diện Pro + VietQR Động + Copy 1 chạm */
