@@ -37,7 +37,7 @@
     {
       "@type": "Product",
       "name": "Bộ Excel Quản Trị Dòng Tiền, Chống Thất Thoát & Thuế Hộ Kinh Doanh 2026 (Bản Pro)",
-      "description": "Bộ file Excel công thức tự động cho chủ shop và hộ kinh doanh nhỏ: Thu-Chi (12 tháng), Tinh-Gia-Von-F&B (định lượng, hao hụt, giá đề xuất, điểm hòa vốn) và Dashboard 6 chỉ số, 6 biểu đồ. Phần Kiểm soát Thuế 2026 đang hoàn thiện.",
+      "description": "Bộ file Excel công thức tự động cho chủ shop và hộ kinh doanh nhỏ: Thu-Chi (12 tháng), Tinh-Gia-Von-F&B (định lượng, hao hụt, giá đề xuất, điểm hòa vốn), Tach-Tien-Hang-Tien-Tui (tách tiền hàng, vận hành, tiền túi), Lai-Rong-Nguong-Thue-HKD (lãi ròng và theo dõi doanh thu lũy kế so với ngưỡng thuế) và Dashboard 6 chỉ số, 6 biểu đồ. Biểu mẫu chuẩn bị sổ sách kê khai đang hoàn thiện.",
       "image": "https://dogothuangiang-prog.github.io/life-finance-web/og-cover.png",
       "brand": { "@type": "Brand", "name": "Life & Finance Studio" },
       "offers": {
@@ -402,7 +402,7 @@ input[type=email]:focus,input[type=text]:focus{outline:3px solid rgba(148,101,45
     <nav aria-label="Điều hướng chính">
       <ul>
         <li><a href="#story">Câu chuyện</a></li>
-        <li><a href="#inside">Bên trong 3 sheet</a></li>
+        <li><a href="#inside">Bên trong 5 sheet</a></li>
         <li><a href="#pricing">Bảng giá</a></li>
         <li><a href="#faq">Hỏi đáp</a></li>
       </ul>
@@ -442,7 +442,7 @@ input[type=email]:focus,input[type=text]:focus{outline:3px solid rgba(148,101,45
         <p class="lm-note">Ô vàng là ô bạn nhập; dòng cuối tự tính và tự tô đỏ khi tháng nào bị âm. Số liệu mẫu minh họa.</p>
       </div>
       <ul class="trust">
-        <li>3 sheet công thức có sẵn</li>
+        <li>5 sheet công thức có sẵn (bản Pro)</li>
         <li>Không cần giỏi hàm Excel</li>
         <li>Mua 1 lần, cập nhật miễn phí</li>
       </ul>
@@ -545,7 +545,7 @@ input[type=email]:focus,input[type=text]:focus{outline:3px solid rgba(148,101,45
         <span class="pill">Đọc sách</span>
       </div>
       <div class="story-stats">
-        <div><b>3 Sheet</b><small>Gắn sẵn công thức</small></div>
+        <div><b>5 Sheet</b><small>Gắn sẵn công thức</small></div>
         <div><b>6 KPI</b><small>Tự tổng hợp năm</small></div>
         <div><b>6 Biểu đồ</b><small>Cập nhật tức thì</small></div>
       </div>
@@ -553,20 +553,22 @@ input[type=email]:focus,input[type=text]:focus{outline:3px solid rgba(148,101,45
   </div>
 </section>
 
-<!-- BÊN TRONG 3 SHEET -->
+<!-- BÊN TRONG 5 SHEET -->
 <section id="inside" aria-labelledby="inside-heading">
   <div class="wrap">
     <div class="center">
       <p class="eyebrow">Đồng bộ 100% từ file Excel thực tế</p>
-      <h2 id="inside-heading">3 sheet, một quy trình quản trị trọn vẹn</h2>
+      <h2 id="inside-heading">5 sheet, một quy trình quản trị trọn vẹn</h2>
       <p class="lead">Bộ công cụ quản trị dòng tiền được đúc kết từ tư duy Kiểm toán, Kế toán, Kiểm soát nội bộ &amp; Quản trị rủi ro cấp Tập đoàn — tinh gọn thành file Excel 3 phút/ngày cho chủ shop, hộ kinh doanh nhỏ và người làm quản trị.</p>
       <p class="lead">Chuyển từng tab để xem đúng các cột, công thức và bộ số liệu mẫu có thật trong file <code>Quan-Ly-Chi-Tieu-Va-Tinh-Gia-Von.xlsx</code>.</p>
     </div>
 
-    <div class="tabs" role="tablist" aria-label="Xem trước 3 sheet Excel">
+    <div class="tabs" role="tablist" aria-label="Xem trước 5 sheet Excel">
       <button class="tab" type="button" role="tab" id="t1" aria-selected="true" aria-controls="p1">1 · Thu-Chi-Gia-Dinh</button>
       <button class="tab" type="button" role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">2 · Tinh-Gia-Von-F&amp;B</button>
-      <button class="tab" type="button" role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">3 · Dashboard</button>
+      <button class="tab" type="button" role="tab" id="t4" aria-selected="false" aria-controls="p4" tabindex="-1">3 · Tach-Tien-Hang-Tien-Tui</button>
+      <button class="tab" type="button" role="tab" id="t5" aria-selected="false" aria-controls="p5" tabindex="-1">4 · Lai-Rong-Nguong-Thue-HKD</button>
+      <button class="tab" type="button" role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">5 · Dashboard</button>
     </div>
 
     <!-- Sheet 1: Thu-Chi-Gia-Dinh -->
@@ -753,6 +755,70 @@ input[type=email]:focus,input[type=text]:focus{outline:3px solid rgba(148,101,45
         </div>
       </div>
     </div>
+
+    <!-- Sheet 4: Tach-Tien-Hang-Tien-Tui -->
+    <div class="panel" id="p4" role="tabpanel" aria-labelledby="t4">
+      <div>
+        <h3>Sheet 3: Tách tiền hàng - vận hành - tiền túi</h3>
+        <ul>
+          <li><b>Chia tiền thu về thành 3 túi riêng:</b> tiền hàng (vốn quay vòng, gồm hao hụt), chi phí vận hành và tiền túi của chủ.</li>
+          <li><b>Lãi ròng của cửa hàng tự tính:</b> <code>Thu về - Tiền hàng - Vận hành</code>, tô đỏ khi tháng nào âm.</li>
+          <li><b>Cảnh báo rút tiền túi:</b> báo <b>Rút quá lãi</b> khi bạn rút nhiều hơn lãi ròng, tức là đang ăn vào tiền nhập hàng.</li>
+          <li><b>Phần tích lũy lũy kế</b> vào vốn cửa hàng, để thấy quán đang khỏe lên hay cạn dần.</li>
+        </ul>
+        <p class="legend"><i></i>Ô nền vàng nhạt là ô nhập liệu. Số liệu mẫu minh họa, hãy thay bằng số của bạn.</p>
+      </div>
+      <div class="sheet">
+        <div class="sheet-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><b>Tach-Tien-Hang-Tien-Tui (Dữ liệu mẫu)</b></div>
+        <div class="scroll-wrap">
+          <div class="scroll-x">
+            <table class="wide-tbl">
+              <thead><tr><th>Hạng mục</th><th>T1</th><th>T2</th><th>T3</th></tr></thead>
+              <tbody>
+                <tr><td>Doanh thu bán hàng (tiền thực thu)</td><td class="in">17.000.000</td><td class="in">17.500.000</td><td class="in">16.900.000</td></tr>
+                <tr class="tot"><td>Tổng tiền hàng (giá vốn, gồm hao hụt)</td><td>7.750.000</td><td>8.250.000</td><td>7.520.000</td></tr>
+                <tr class="tot"><td>Tổng chi phí vận hành</td><td>6.200.000</td><td>6.300.000</td><td>6.140.000</td></tr>
+                <tr class="tot"><td>Lãi ròng của cửa hàng</td><td>3.050.000</td><td>2.950.000</td><td>3.240.000</td></tr>
+                <tr><td>Chủ rút tiền túi</td><td class="in">2.300.000</td><td class="in">2.350.000</td><td class="in">2.270.000</td></tr>
+                <tr><td>Lãi giữ lại cho cửa hàng</td><td>750.000</td><td>600.000</td><td>970.000</td></tr>
+                <tr><td>Đánh giá việc rút tiền túi</td><td class="ok">Đạt</td><td class="ok">Đạt</td><td class="ok">Đạt</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sheet 5: Lai-Rong-Nguong-Thue-HKD -->
+    <div class="panel" id="p5" role="tabpanel" aria-labelledby="t5">
+      <div>
+        <h3>Sheet 4: Lãi ròng &amp; theo dõi ngưỡng thuế</h3>
+        <ul>
+          <li><b>Lấy doanh thu và lãi ròng tự động</b> từ sheet Tách tiền, bạn không phải nhập lại.</li>
+          <li><b>Doanh thu lũy kế so với ngưỡng:</b> trạng thái An toàn, Cảnh báo, Sát ngưỡng hoặc Vượt ngưỡng cho từng tháng.</li>
+          <li><b>Dự phòng thuế và lãi ròng sau dự phòng:</b> để bạn biết trước phần tiền cần giữ lại, không bị hụt khi đến hạn kê khai.</li>
+          <li><b>Các tham số (mốc, tỷ lệ, cách tính) là ô nhập sửa được.</b> Bạn tự đối chiếu quy định hiện hành hoặc hỏi cơ quan thuế quản lý trước khi kê khai.</li>
+        </ul>
+        <p class="legend"><i></i>Công cụ chỉ hỗ trợ ghi chép nội bộ, không thay thế tư vấn thuế.</p>
+      </div>
+      <div class="sheet">
+        <div class="sheet-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><b>Lai-Rong-Nguong-Thue-HKD (Dữ liệu mẫu)</b></div>
+        <div class="scroll-wrap">
+          <div class="scroll-x">
+            <table class="wide-tbl">
+              <thead><tr><th>Chỉ tiêu</th><th>T1</th><th>T2</th><th>T3</th><th>Cả năm</th></tr></thead>
+              <tbody>
+                <tr><td>Doanh thu tháng</td><td>17.000.000</td><td>17.500.000</td><td>16.900.000</td><td>211.300.000</td></tr>
+                <tr><td>Doanh thu lũy kế từ đầu năm</td><td>17.000.000</td><td>34.500.000</td><td>51.400.000</td><td>211.300.000</td></tr>
+                <tr><td>Trạng thái so với ngưỡng</td><td class="ok">An toàn</td><td class="ok">An toàn</td><td class="ok">An toàn</td><td class="bad">Vượt ngưỡng</td></tr>
+                <tr><td>Dự phòng thuế lũy kế</td><td>-</td><td>-</td><td>-</td><td>791.000</td></tr>
+                <tr class="tot"><td>Lãi ròng sau dự phòng thuế</td><td>3.050.000</td><td>2.950.000</td><td>3.240.000</td><td>(tự tính)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -790,9 +856,11 @@ input[type=email]:focus,input[type=text]:focus{outline:3px solid rgba(148,101,45
         <ul>
           <li><b>Sheet Thu-Chi (đủ 12 tháng):</b> 4 nhóm thu chi, dòng tiền còn lại &amp; Data Bar</li>
           <li><b>Sheet Tinh-Gia-Von-F&amp;B:</b> định lượng hao hụt, phân bổ chi phí cố định, giá đề xuất &amp; điểm hòa vốn</li>
+          <li><b>Sheet Tach-Tien-Hang-Tien-Tui:</b> tách tiền hàng, chi phí vận hành và tiền túi, cảnh báo khi rút quá lãi</li>
+          <li><b>Sheet Lai-Rong-Nguong-Thue-HKD:</b> lãi ròng, doanh thu lũy kế so với ngưỡng thuế và dự phòng thuế (tham số tự chỉnh)</li>
           <li><b>Sheet Dashboard tự động:</b> 6 KPI tổng quan và 6 biểu đồ</li>
           <li>File <b>Hướng dẫn sử dụng chi tiết</b> kèm ví dụ mẫu cơm gà hoàn chỉnh</li>
-          <li class="soon"><b>Phần Kiểm soát Thuế 2026</b> (theo dõi doanh thu, chuẩn bị sổ sách kê khai): <span class="chip">Đang hoàn thiện</span> sẽ thông báo qua email khi sẵn sàng</li>
+          <li class="soon"><b>Biểu mẫu chuẩn bị sổ sách kê khai thuế 2026</b>: <span class="chip">Đang hoàn thiện</span> sẽ thông báo qua email khi sẵn sàng</li>
           <li><b>Cập nhật miễn phí</b> các phiên bản nâng cấp về sau qua email</li>
         </ul>
         <button class="btn btn-bronze btn-block" type="button" data-open="buy">Mua Bộ Pro · VietQR</button>
@@ -895,7 +963,7 @@ input[type=email]:focus,input[type=text]:focus{outline:3px solid rgba(148,101,45
           <span class="faq-icon" aria-hidden="true">+</span>
         </button>
         <div class="faq-panel" id="faq6" role="region" aria-labelledby="fq6">
-          <div class="faq-inner"><p>Khóa học đang trong giai đoạn chuẩn bị, chưa có ngày mở bán, mức phí nêu ở Tầng 3 chỉ là dự kiến; bạn đăng ký ở Tầng 3 để nhận thông báo và được tư vấn lộ trình. Bộ Pro hiện gồm 3 sheet nêu ở Tầng 2; phần Kiểm soát Thuế 2026 đang được hoàn thiện và sẽ thông báo qua email khi sẵn sàng. Công cụ chỉ hỗ trợ ghi chép, không thay thế tư vấn thuế.</p></div>
+          <div class="faq-inner"><p>Khóa học đang trong giai đoạn chuẩn bị, chưa có ngày mở bán, mức phí nêu ở Tầng 3 chỉ là dự kiến; bạn đăng ký ở Tầng 3 để nhận thông báo và được tư vấn lộ trình. Bộ Pro hiện gồm 5 sheet nêu ở Tầng 2; biểu mẫu chuẩn bị sổ sách kê khai thuế 2026 đang được hoàn thiện và sẽ thông báo qua email khi sẵn sàng. Công cụ chỉ hỗ trợ ghi chép, không thay thế tư vấn thuế.</p></div>
         </div>
       </div>
     </div>
@@ -1012,11 +1080,11 @@ input[type=email]:focus,input[type=text]:focus{outline:3px solid rgba(148,101,45
     <!-- Bước 1: Nhập email -->
     <div id="buyStep1">
       <h3 id="dbT">Đặt mua Bản Pro</h3>
-      <p class="dlg-sub">Nhập email chính xác để nhận file Excel đầy đủ 3 sheet + hướng dẫn. Bước sau sẽ hiện mã VietQR tự động.</p>
+      <p class="dlg-sub">Nhập email chính xác để nhận file Excel đầy đủ 5 sheet + hướng dẫn. Bước sau sẽ hiện mã VietQR tự động.</p>
       <div class="order-summary">
         <div>
           <strong>Bộ Excel Quản Trị Dòng Tiền, Chống Thất Thoát &amp; Thuế HKD 2026 (Bản Pro)</strong>
-          <div style="font-size:.8rem;color:var(--muted)">3 sheet · 6 biểu đồ · Cập nhật miễn phí</div>
+          <div style="font-size:.8rem;color:var(--muted)">5 sheet · 6 biểu đồ · Cập nhật miễn phí</div>
         </div>
         <span id="dlgPriceText">699.000đ</span>
       </div>
@@ -1195,7 +1263,7 @@ const CONFIG = {
     });
   });
 
-  /* 2. Tabs 3 Sheet (hỗ trợ bàn phím chuẩn ARIA) */
+  /* 2. Tabs 5 Sheet (hỗ trợ bàn phím chuẩn ARIA) */
   const tabs = $$('.tab');
   function selectTab(t){
     tabs.forEach(x => {
